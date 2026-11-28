@@ -9,7 +9,7 @@ def rep(a, b, n=1):
     s = s.replace(a, b)
 
 rep('<title>Buy, Try, Share · Phyla · Benable</title>', '<title>Buy, Try, Share · Phyla · results view</title>')
-rep('<a href="index.html">Study</a><a href="creator.html">Creator app</a></div>', '<a href="brand.html">Version with creator table</a></div>')
+rep('<a href="brand-v2.html">Simpler version</a><a href="index.html">Study</a><a href="creator.html">Creator app</a></div>', '<a href="brand.html">Version with creator table</a></div>')
 
 css = r'''
 /* ================= v2: results first, no row per creator ================= */
