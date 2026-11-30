@@ -1045,7 +1045,7 @@ img { max-width: 100%; display: block; }
     const flightSub = c.flight ? (c.flight === 1 ? "purchase and post underway" : "purchases and posts underway") + (inCampaign ? "" : ", across all campaigns")
       : hasCreators() ? "Nothing underway right now" : inCampaign ? "Add creators to get started" : "Nothing underway yet";
     return '<div class="overview">' +
-      '<div class="done-hero' + (c.done ? " lit" : "") + '">' + "" + '<div class="done-copy"><div class="done-top"><span class="emo eb ok" aria-hidden="true">🎉</span>Done</div>' +
+      '<div class="done-hero' + (c.done ? " lit" : "") + '">' + (c.done ? CONFETTI : "") + '<div class="done-copy"><div class="done-top"><span class="emo eb ok" aria-hidden="true">🎉</span>Done</div>' +
         '<div class="done-line"><span class="done-big tnum' + (c.done > lastDoneShown ? " bump" : "") + '">' + c.done + '</span><span class="done-label">' + (c.done === 1 ? "confirmed purchase and post" : "confirmed purchases and posts") + "</span></div>" +
         '<p class="done-sub">' + (c.done ? (inCampaign ? "Each with a verified receipt and a checked post." : "Across all your campaigns, each with a verified receipt and a checked post.") : "Your confirmed purchases and posts show up here.") + "</p></div>" +
         (recent.length ? '<div class="fan" aria-hidden="true">' + recent.map((x, k) => '<span class="fan-item" style="--r:' + ((k - (recent.length - 1) / 2) * 6) + "deg;z-index:" + (10 - k) + '">' + thumb(x, "reel") + '<span class="fan-ok">' + ic("check") + "</span></span>").join("") + "</div>" : "") +
@@ -1407,7 +1407,7 @@ img { max-width: 100%; display: block; }
   // Small celebrations: a one-shot confetti burst, and a note at milestones.
   const reduceMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
   function burstAt(el, count) {
-    return; /* no confetti in the portal */
+    if (!el || reduceMotion()) return;
     const r = el.getBoundingClientRect();
     if (!r.width) return;
     const b = document.createElement("div");

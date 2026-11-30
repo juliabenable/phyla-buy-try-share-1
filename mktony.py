@@ -31,11 +31,9 @@ rep('const pin = (qid) => { if (isAnswered(qid)) return "";', 'const pin = (qid)
 rep("""'<span class="sep"></span><button data-action="pins">' + (S.showPins ? "Hide pins" : "Show pins") + '</button><button class="qbtn" data-action="q">Questions for Tony <span class="tnum" style="opacity:.6">' + answeredCount() + "/" + QS.length + "</span></button>";""",
     """'<span class="sep"></span><a href="brand-tony-original.html">Tony\\'s original</a><a href="brand-v2.html">Julia\\'s version</a>';""")
 rep('  render();\n  initDb();', '  render();')
-# emoji kept, plain and label-sized, no circle (tinted circles REJECTED by Julia, Nov 30); no confetti
+# emoji kept, plain and label-sized, no circle (tinted circles REJECTED by Julia, Nov 30); confetti kept, both the static shapes on the Done card and the burst (Julia, Nov 30)
 s = s.replace('<span class="emo" aria-hidden="true">🎉</span>', '<span class="emo eb ok" aria-hidden="true">🎉</span>').replace('<span class="emo" aria-hidden="true">✈️</span>', '<span class="emo eb fl" aria-hidden="true">✈️</span>')
 assert s.count('emo eb ok') >= 2 and s.count('emo eb fl') == 2
-rep('(c.done ? CONFETTI : "")', '""')
-rep('if (!el || reduceMotion()) return;', 'return; /* no confetti in the portal */')
 # portal wording
 rep('<span class="pill live"><span class="dot"></span>Live</span>', '<span class="pill live"><span class="dot"></span>Active</span>')
 rep('"View brief</button>', '"See brief</button>')
