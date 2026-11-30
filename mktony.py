@@ -108,6 +108,8 @@ css = r'''
 .reel:hover .thumb { outline: 2px solid #B9B9B9; outline-offset: 2px; }
 /* See brief, more prominent (Julia, Nov 30): purple text and outline, heavier, a little larger; hover stays neutral */
 .head-actions .brief-btn { color: var(--brand); border-color: #CFC6FB; font-weight: 600; padding: 10px 18px; } .head-actions .brief-btn:hover { background: #F7F7F8; }
+/* top row: See brief and the back link share the same top edge */
+.head-top { align-items: flex-start; }
 /* number stepper: 32px control instead of 40px */
 .num-input { border-radius: 8px; } .num-input button { width: 30px; height: 32px; } .num-input button svg { width: 14px; height: 14px; } .num-input input { width: 44px; height: 32px; font-size: 14px; }
 .head-top { margin-bottom: 12px; }
