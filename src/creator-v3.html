@@ -499,14 +499,14 @@ p { margin: 0; }
 .hub .dl { margin: 16px 0 20px; }
 .stepc { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.04); transition: border-color .12s; }
 .stepc + .stepc { margin-top: 12px; }
-.stepc:hover { border-color: var(--text); }
+.stepc:hover { background: #fafafb; }
 .stepc .n { width: 32px; height: 32px; border-radius: 50%; background: #f2f2f2; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--text); flex: none; }
 .stepc .n { font-style: normal; }
 .stepc.ok .n { background: #18906c; }
-.stepc > div { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.stepc > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .stepc small { font-size: 12px; line-height: 15px; font-weight: 600; color: var(--medium); }
 .stepc b { font-size: 16px; line-height: 20px; font-weight: 600; color: var(--text); }
-.stepc span { font-size: 13px; line-height: 18px; color: var(--medium); }
+.stepc span { font-size: 14px; line-height: 20px; color: var(--medium); }
 .stepc.ok span { color: #18906c; font-weight: 500; }
 .stepc.wait span { color: #8a5a00; font-weight: 500; }
 .hub-hint { min-height: 18px; margin: 14px 0 0; font-size: 13px; line-height: 18px; color: #c4321c; text-align: center; }
@@ -750,8 +750,8 @@ const SCREENS = [
     return `${SB}<div class="fh"><button class="bk" data-back aria-label="Back"><img src="m/ic-chev-left.svg" width="16" height="16" alt=""></button><button class="vb" data-sheet="brief">View Brief</button></div><div class="scroll"><div class="fbody hub">
       <h2 class="hub-t">2 steps to get reimbursed</h2>
       <div class="dl"><div><small>Post by</small><b>Monday, Dec 14</b></div><i>10 days left</i></div>
-      <button class="stepc${r ? ' ok' : ''}" data-go="5"><i class="n">${r ? tick : 1}</i><div><small>Step 1</small><b>Upload your receipt</b><span>${r ? 'Receipt added' : 'A photo or screenshot of your Target order.'}</span></div>${chev}</button>
-      <button class="stepc${S.posted ? ' ok' : S.sub ? ' wait' : ''}" data-act="step2"><i class="n">${S.posted ? tick : 2}</i><div><small>Step 2</small><b>Post your content</b><span>${S.posted ? 'Posted' : S.sub ? 'Waiting for you to post. Add your links once it is live.' : 'Upload your video for a quick check, then post it.'}</span></div>${chev}</button>
+      <button class="stepc${r ? ' ok' : ''}" data-go="5"><i class="n">${r ? tick : 1}</i><div><b>Upload your receipt</b><span>${r ? 'Receipt added' : 'A photo of your Target receipt'}</span></div>${chev}</button>
+      <button class="stepc${S.posted ? ' ok' : S.sub ? ' wait' : ''}" data-act="step2"><i class="n">${S.posted ? tick : 2}</i><div><b>Post your content</b><span>${S.posted ? 'Posted' : S.sub ? 'Waiting for you to post' : 'Upload your video, then post it'}</span></div>${chev}</button>
       <p class="hub-hint" role="alert">${S.hint ? 'Please complete steps 1 and 2 above.' : ''}</p>
     </div></div><div class="ffoot"><button class="cta full${ok ? '' : ' off'}" data-act="claim" aria-disabled="${!ok}">Claim my reimbursement</button><div class="home"></div></div>`; },
 ];
