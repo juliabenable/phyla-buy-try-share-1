@@ -43,9 +43,7 @@ rep('"View brief</button>', '"See brief</button>')
 rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
     """'<span class="vp-posts"><span class="vp-post">' + thumb(x, "reel") + "</span>" + (x.platform === "tiktok" ? "" : '<span class="vp-post">' + thumb(x, "story") + "</span>") + "</span>" +""")
 
-# no "Queued up" row of creator faces (Julia, Nov 30)
-rep("""h += '<div class="card"><div class="queue-head">""", """h += '<div class="card" hidden><div class="queue-head">""")
-rep('data-action="see-queue">See who’s queued up</button>', 'data-action="see-queue">See the campaign</button>')
+# "Queued up" row of creator faces: removed Nov 30, then brought back the same day (Julia kept refining it)
 
 # Done / In flight: no box. The numbers sit in the header next to the product picture, under the description (Julia, Nov 30)
 rep("""and get paid back.</p></div></div>" + stripHtml(c);""", """and get paid back.</p>" + stripHtml(c) + "</div></div>";""")
@@ -78,6 +76,7 @@ css = r'''
 .vp-posts { display: flex; gap: 6px; flex: none; }
 .modal { border-radius: 16px; } .choice, .paybox, .camp { border-radius: 12px; }
 /* creator faces: the check was drawn at 13px inside an 11px badge, so it sat low and right. Size it to the badge and center it. */
+.batches { gap: 32px; }
 .spot { width: 36px; height: 36px; }
 .spot .ok { right: -3px; bottom: -3px; width: 16px; height: 16px; border: 2px solid #fff; box-sizing: border-box; display: grid; place-items: center; line-height: 0; }
 .spot.done .ok .ico, .spot .ok .ico { width: 8px; height: 8px; stroke-width: 3.4; display: block; }
