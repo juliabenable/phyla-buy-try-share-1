@@ -46,7 +46,7 @@ rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
 # "Queued up" row of creator faces: removed Nov 30, then brought back the same day (Julia kept refining it)
 
 # Done / In flight: no box. The numbers sit in the header next to the product picture, under the description (Julia, Nov 30)
-rep("""and get paid back.</p></div></div>" + stripHtml(c);""", """and get paid back.</p>" + stripHtml(c) + "</div></div>";""")
+# numbers bar stays where Tony had it: its own box under the product and description
 
 # See brief alone at the top right of the screen; Add creators sits at the right end of the numbers row, normal button size (Julia, Nov 30)
 rep("""<button class="btn brief-btn" data-action="brief">""", """<div class="head-actions"><button class="btn brief-btn" data-action="brief">""")
@@ -94,7 +94,7 @@ css = r'''
 /* How it works row: quiet grey hover, title stays black, no purple box after a click */
 .how-details { overflow: hidden; } .how-details summary, .how-details[open] summary { border-radius: 0; } .how-details summary { transition: background .12s; } .how-details summary:hover { background: var(--page); } .how-details summary:hover .h3 { color: var(--ink); } .how-details summary:hover .chev-d { color: var(--ink-2); } .how-details summary:focus-visible { outline: none; background: var(--page); }
 /* Add creators sits right after the numbers, not pushed to the far right */
-.strip-cta { margin-left: 0; } .strip-cta .btn { padding: 8px 16px; }
+.strip-cta { margin-left: auto; } .strip-cta .btn { padding: 8px 16px; }
 /* no purple hovers (Julia, Nov 30): hover = darker grey border, soft shadow or grey fill; only the purple button itself darkens */
 .back:hover { color: var(--ink); }
 .spot.done[data-action]:hover img, .spot.flight[data-action]:hover img { outline: 2px solid #B9B9B9; outline-offset: 1px; }
@@ -124,7 +124,8 @@ css = r'''
 .done-label { font-size: 16px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
 .done-sub { color: var(--muted); }
 .flight-num { font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-.strip { background: none; border: 0; border-radius: 0; padding: 0; margin-top: 20px; gap: 28px; }
+/* numbers bar: Tony's box, back under the product (Julia, Nov 30). Same width as the cards below, light grey fill, no border, Add creators at its right end */
+.strip { background: var(--page); border: 0; border-radius: 16px; padding: 14px 16px 14px 24px; margin-top: 24px; gap: 28px; max-width: 1136px; }
 .strip-div { background: var(--line-soft); }
 .head-id > div:last-child { flex: 1; }
 /* header lines up with the content below: same 1136px column, so See brief and Add creators end where the cards end */
