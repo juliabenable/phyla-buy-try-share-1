@@ -73,6 +73,10 @@ rep(r'''<div style="display:flex;justify-content:flex-end"><button class="btn pr
 assert s.count('collabs@benable.com') >= 4
 s = s.replace('collabs@benable.com', 'katie.scalzo@benable.com')
 
+# green checks: every tick was centered by its box but looked low and left, because the elbow of the tick sits left of center.
+# Redrawn slightly smaller and nudged up and right so it reads as centered in its circle (Julia, Nov 30)
+rep("""check: '<path d="m5 12 5 5 9-10"/>',""", """check: '<path d="M6.8 12.2l3.700 3.700 7.300-8"/>',""")
+
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
