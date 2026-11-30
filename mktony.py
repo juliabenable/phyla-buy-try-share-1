@@ -57,6 +57,11 @@ rep('<span class="pill done">Nothing in flight</span>', '<span class="pill done"
 rep("""'<span class="spot shop new" style="animation-delay:' + Math.min(k * 22, 1400) + 'ms">' + photoImg(x) + "</span>").join("");""", """'<span class="spot vacant new" style="animation-delay:' + Math.min(k * 22, 1400) + 'ms">' + PERSON + "</span>").join("");""")
 # story caption says when it was posted, like the reel (Julia, Nov 30)
 rep('tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)', 'tile("story", "Instagram story", "Posted " + dateOf(x.postDay), false)')
+# the old bag icon read as a trash can; a proper shopping bag with a flat top and a handle (Julia, Nov 30)
+rep("""bag: '<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',""", """bag: '<path d="M6 2.5 3.5 6v13.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6L18 2.5H6Z"/><path d="M3.5 6h17"/><path d="M15.5 10a3.5 3.5 0 0 1-7 0"/>',""")
+# same shopping bag wherever the old path is written out by hand (the sidebar)
+s = s.replace('<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>', '<path d="M6 2.5 3.5 6v13.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6L18 2.5H6Z"/><path d="M3.5 6h17"/><path d="M15.5 10a3.5 3.5 0 0 1-7 0"/>')
+assert '<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>' not in s
 # creator pop-up: the story has no Instagram link; stories are gone after 24 hours, so the screenshot is the record (Julia, Nov 30)
 
 # buttons move from the back-link row to the title row, right-aligned with the campaign name, like the portal header (Julia, Nov 30)
@@ -81,7 +86,7 @@ rep("""check: '<path d="m5 12 5 5 9-10"/>',""", """check: '<path d="M6.8 12.2l3.
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
-.done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
+.done-hero { background: #fff; border-color: var(--line); padding: 24px; } .done-hero.lit { background: #E9F7EF; border-color: #CBEAD8; }   /* green once there is something done, as Tony had it (Julia, Nov 30) */
 /* pop-up: both View on Instagram buttons sit on the same line, whatever the caption length */
 .pp-tile .pp-link { margin-top: auto; }
 /* campaign header numbers: no emoji and no Done / In flight headers, just the number and its words (Julia, Nov 30) */
