@@ -50,10 +50,17 @@ css = r'''
 .sh-h--row > div { display: grid; gap: 4px; }
 .sh-n { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 /* deadline block */
-.dl { display: grid; gap: 2px; background: #f7f5fd; border-radius: 16px; padding: 16px 18px; }
-.dl b { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.3px; color: var(--text); white-space: nowrap; }
-.dl span { font-size: 14px; line-height: 20px; color: var(--medium); }
-.buy .dl { margin-top: 24px; }
+.dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f7f5fd; box-shadow: inset 0 0 0 .5px #e6e0fa; border-radius: 16px; padding: 14px 12px 14px 16px; }
+.dl > div { display: grid; gap: 2px; min-width: 0; }
+.dl small { font-size: 12px; line-height: 16px; color: var(--medium); }
+.dl i { font-style: normal; flex: none; background: #fff; color: var(--accent); font-size: 13px; line-height: 18px; font-weight: 600; padding: 8px 14px; border-radius: 999px; box-shadow: 0 2px 8px rgba(60,40,140,.08); }
+/* You're in, on Amine's layout (Nov 30): product card, bag + where to buy, divider, deadline with a days-left pill */
+.shop-row { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; font-size: 16px; line-height: 24px; color: var(--medium); }
+.shop-row svg { flex: none; margin-top: 2px; color: var(--soft); }
+.buy hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.buy h2.shop-t { margin-bottom: 12px; }
+.dl b { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.buy .dl { margin-top: 0; }
 .buy-back { margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--medium); text-align: center; }
 /* hub: 2 steps to get reimbursed */
 .hub h2.hub-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; }
@@ -88,8 +95,9 @@ rep("""`<div class="sh-h"><h2>Before you join</h2><p>A few things to confirm. Ta
 
 # ---------- 4 You're in: simpler, big deadline, one button ----------
 block('  /* 4 go buy it', '  /* 5 receipt', r'''  /* 4 you're in (Tony, Nov 30): just You're in + Time to shop + the link, a big deadline, Get reimbursed */ () => `${SB}${fhdr(1)}<div class="scroll"><div class="fbody buy"><div class="in-h"><span class="rdy-ok"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>You're in!</h2><p>Your spot in the Phyla collab is saved.</p></div>
-      <h2>Time to shop</h2><p class="lead lg">${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h6v6M12 4l-7.5 7.5"/></svg></a>, for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</p>
-      <div class="dl"><b>10 days left</b><span>Buy it and post by Monday, Dec 14.</span></div>
+      <h2 class="shop-t">Time to shop</h2><div class="pc"><img src="m/sheet-thumb.jpg" alt=""><div><b>Acne Phage Serum</b><em><strong>$55</strong> · Phyla · Target</em></div></div>
+      <p class="shop-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5 3.5 6v13.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6L18 2.5H6Z"/><path d="M3.5 6h17"/><path d="M15.5 10a3.5 3.5 0 0 1-7 0"/></svg><span>${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com</a> for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</span></p>
+      <hr><div class="dl"><div><small>Buy it and post by</small><b>Monday, Dec 14</b></div><i>10 days left</i></div>
     </div></div><div class="ffoot"><p class="buy-back">Once you have it, come back here.</p><button class="cta full" data-go="12">Get reimbursed</button><div class="home"></div></div>`,
 ''')
 
@@ -110,7 +118,7 @@ L[a[0]:b[0]] = r'''  /* 11 claim: "one last question" (Tony, Nov 30). Only shown
     const chev = '<img src="m/ic-chev-right.svg" width="20" height="20" alt="">';
     return `${SB}<div class="fh"><button class="bk" data-back aria-label="Back"><img src="m/ic-chev-left.svg" width="16" height="16" alt=""></button><button class="vb" data-sheet="brief">View Brief</button></div><div class="scroll"><div class="fbody hub">
       <h2 class="hub-t">2 steps to get reimbursed</h2>
-      <div class="dl"><b>10 days left</b><span>Post by Monday, Dec 14.</span></div>
+      <div class="dl"><div><small>Post by</small><b>Monday, Dec 14</b></div><i>10 days left</i></div>
       <button class="stepc${r ? ' ok' : ''}" data-go="5"><i class="n">${r ? tick : 1}</i><div><small>Step 1</small><b>Upload your receipt</b><span>${r ? 'Receipt added' : 'A photo or screenshot of your Target order.'}</span></div>${chev}</button>
       <button class="stepc${S.posted ? ' ok' : S.sub ? ' wait' : ''}" data-act="step2"><i class="n">${S.posted ? tick : 2}</i><div><small>Step 2</small><b>Post your content</b><span>${S.posted ? 'Posted' : S.sub ? 'Waiting for you to post. Add your links once it is live.' : 'Upload your video for a quick check, then post it.'}</span></div>${chev}</button>
       <p class="hub-hint" role="alert">${S.hint ? 'Please complete steps 1 and 2 above.' : ''}</p>
