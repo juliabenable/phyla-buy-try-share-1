@@ -47,3 +47,13 @@ print('tiles.html', round(len(t) / 1e6, 2), 'MB')
 pp = re.sub(r'm/([\w.-]+\.(?:png|jpg|svg))', inline, (src / 'creator-paypal.html').read_text())
 (here / 'creator-paypal.html').write_text(pp)
 print('creator-paypal.html', round(len(pp) / 1e6, 2), 'MB')
+
+# ---- Tony's version (built by mktony.py): inline its assets/t-* images ----
+def tinline(m):
+    f = src / 'assets' / m.group(1)
+    return 'data:' + MIME[f.suffix] + ';base64,' + base64.b64encode(f.read_bytes()).decode()
+for name in ['brand-tony-original.html', 'brand-tony.html']:
+    if (src / name).exists():
+        t = re.sub(r'assets/(t-[\w.-]+\.(?:png|jpg|svg))', tinline, (src / name).read_text())
+        (here / name).write_text(t)
+        print(name, round(len(t) / 1e6, 2), 'MB')
