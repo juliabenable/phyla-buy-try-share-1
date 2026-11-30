@@ -512,6 +512,19 @@ p { margin: 0; }
 .hub-hint { min-height: 18px; margin: 14px 0 0; font-size: 13px; line-height: 18px; color: #c4321c; text-align: center; }
 .cta.off { background: #e4e4e4; color: #fff; }
 .cta.off:hover { background: #e4e4e4; }
+/* "You're in!" moment */
+.cel { position: absolute; inset: 0; z-index: 30; background: #fff; display: grid; place-content: center; justify-items: center; text-align: center; gap: 8px; padding: 0 32px; overflow: hidden; pointer-events: none; animation: celOut .45s ease 1.9s forwards; }
+.cel h2 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.4px; margin-top: 12px; animation: celUp .4s ease .25s both; }
+.cel p { font-size: 16px; line-height: 22px; color: var(--medium); animation: celUp .4s ease .35s both; }
+.cel-ok { width: 72px; height: 72px; border-radius: 50%; background: #18906c; display: grid; place-items: center; animation: celPop .5s cubic-bezier(.2,1.4,.4,1) both; }
+.cel-conf { position: absolute; inset: 0; }
+.cel-conf i { position: absolute; top: -20px; width: 7px; height: 15px; border-radius: 2px; transform: rotate(var(--r)); animation: celFall 1.7s cubic-bezier(.3,.6,.5,1) var(--d) both; }
+@keyframes celPop { from { transform: scale(.3); opacity: 0; } }
+@keyframes celUp { from { transform: translateY(10px); opacity: 0; } }
+@keyframes celFall { from { opacity: 1; } to { transform: translate(var(--x), 560px) rotate(calc(var(--r) + 220deg)); opacity: .9; } }
+@keyframes celOut { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .cel-ok, .cel h2, .cel p { animation: none; } .cel-conf { display: none; } }
+.shop-pic { height: 184px !important; } .buy h2.shop-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 14px !important; } .buy .dl { margin-top: 20px !important; }
 </style>
 </head>
 <body>
@@ -526,6 +539,7 @@ p { margin: 0; }
 </div>
 
 <script>
+const CEL = '<div class="cel" aria-live="polite"><div class="cel-conf" aria-hidden="true"><i style="left:6%;background:#7a5cfa;--r:20deg;--d:0ms;--x:-18px"></i><i style="left:14%;background:#f3d55b;--r:-30deg;--d:120ms;--x:10px"></i><i style="left:22%;background:#18906c;--r:45deg;--d:60ms;--x:-8px"></i><i style="left:30%;background:#c05ff0;--r:10deg;--d:200ms;--x:14px"></i><i style="left:38%;background:#ffb199;--r:-20deg;--d:30ms;--x:-12px"></i><i style="left:46%;background:#7a5cfa;--r:60deg;--d:160ms;--x:6px"></i><i style="left:54%;background:#e4ffa9;--r:-45deg;--d:90ms;--x:-16px"></i><i style="left:62%;background:#18906c;--r:25deg;--d:220ms;--x:12px"></i><i style="left:70%;background:#f3d55b;--r:70deg;--d:40ms;--x:-6px"></i><i style="left:78%;background:#c05ff0;--r:-15deg;--d:180ms;--x:18px"></i><i style="left:86%;background:#ffb199;--r:35deg;--d:110ms;--x:-10px"></i><i style="left:94%;background:#7a5cfa;--r:-60deg;--d:10ms;--x:8px"></i><i style="left:10%;background:#18906c;--r:15deg;--d:300ms;--x:12px"></i><i style="left:50%;background:#f3d55b;--r:-25deg;--d:340ms;--x:-14px"></i><i style="left:90%;background:#c05ff0;--r:50deg;--d:280ms;--x:6px"></i></div><span class="cel-ok"><svg width="36" height="36" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>You\'re in!</h2><p>Your spot in the Phyla collab is saved.</p></div>';
 const SB = `<div class="statusbar"><span>9:41</span><span class="ic">
 <svg width="18" height="12" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
 <svg width="17" height="12" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><path d="M8 10.5 5.6 8.1a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-4.2a5.9 5.9 0 0 0-4.2 1.7L2.4 6.6a7.9 7.9 0 0 1 11.2 0l-1.4 1.4A5.9 5.9 0 0 0 8 6.3Z"/><path d="M8 2a10.1 10.1 0 0 0-7.2 3L-.6 3.6a12.1 12.1 0 0 1 17.2 0L15.2 5A10.1 10.1 0 0 0 8 2Z"/></svg>
@@ -667,7 +681,7 @@ const SCREENS = [
       <div role="radiogroup" aria-label="Where you will buy it">${[['online', 'On target.com', 'Pickup or delivery. Your order confirmation is your receipt.', tlink], ['store', 'At a Target store', 'Find it in the Beauty Studio aisle. Keep your paper receipt.', '']].map(([k, t, d, extra]) => `<div class="opt2${S.how === k ? ' on' : ''}" role="radio" tabindex="0" aria-checked="${S.how === k}" data-how="${k}"><b>${t}</b><span>${d}</span>${extra}</div>`).join('')}</div>
     </div></div>${ffoot('Next', S.how, 'data-go="4"')}`,
 
-  /* 4 you're in (Tony, Nov 30): just You're in + Time to shop + the link, a big deadline, Get reimbursed */ () => `${SB}${fhdr(1)}<div class="scroll"><div class="fbody buy"><div class="in-h"><span class="rdy-ok"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>You're in!</h2><p>Your spot in the Phyla collab is saved.</p></div>
+  /* 4 you're in (Tony, Nov 30): just You're in + Time to shop + the link, a big deadline, Get reimbursed */ () => `${SB}${fhdr(1)}<div class="scroll"><div class="fbody buy">
       <h2 class="shop-t">Time to shop</h2><div class="shopbox big"><img class="shop-pic" src="m/product.jpg" alt=""><div class="shop-name"><b>Acne Phage Serum</b><em><strong>$55</strong> · Phyla · Target</em></div>
       <p class="shop-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5 3.5 6v13.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6L18 2.5H6Z"/><path d="M3.5 6h17"/><path d="M15.5 10a3.5 3.5 0 0 1-7 0"/></svg><span>${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com</a> for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</span></p></div>
       <div class="dl"><div><small>Buy it and post by</small><b>Monday, Dec 14</b></div><i>10 days left</i></div>
@@ -765,6 +779,7 @@ function render() {
   const keep = el.querySelector('.scroll')?.scrollTop || 0, same = el.dataset.s === String(base);
   el.dataset.s = base;
   el.innerHTML = (S.pf ? pfScreen() : SCREENS[base]()) + (sheet ? `<div class="scrim" data-sheet=""></div><div class="sheet${sheet === 'brief' ? ' sheet--full' : ''}" role="dialog" aria-modal="true"><div class="grab"><img src="m/pull.svg" width="43" height="3" alt=""></div>${SHEETS[sheet]()}<div class="home"></div></div>` : '') + '<div class="toast" id="toast" role="status"></div>';
+  if (S.cel && base === 4) { el.insertAdjacentHTML('beforeend', CEL); S.cel = 0; }
   if (same) { const sc = el.querySelector('.scroll'); if (sc) sc.scrollTop = keep; if (sheet) el.querySelectorAll('.scrim, .sheet').forEach(n => n.style.animation = 'none'); }
   document.getElementById('rail').innerHTML = ORDER.map((i, k) => { const [n, isNew] = NAMES[i]; return `<button class="s" data-jump="${i}" aria-current="${S.s === i}"><span>${k + 1}</span>${n}${isNew ? '<em>new</em>' : ''}</button>`; }).join('');
   document.getElementById('demo').innerHTML = `<h2>Hub state</h2>${[['0', 'Nothing done'], ['1', 'Receipt in'], ['2', 'Waiting to post'], ['3', 'Both done']].map(([v, t]) => `<button class="dopt" data-hub="${v}">${t}</button>`).join('')}<h2>Payout method</h2>${dg('who', [['new', 'Asked on claim'], ['saved', 'Already has PayPal saved']])}<h2>After posting</h2>${dg('ps', [['way', 'On its way'], ['paid', 'Paid'], ['failed', "Didn't land"]])}`;
@@ -776,9 +791,9 @@ document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s); let el;
   if ((el = q('[data-demo]'))) { const [k, v] = el.dataset.demo.split(':'); D[k] = v; if (k === 'ps') document.querySelector('[data-jump="10"]').click(); else { const cur = S.s; S.pay = v === 'saved' ? { ...DEMOPAY } : (cur === 9 || cur === 10 ? S.pay : null); render(); } return; }
   if ((el = q('[data-hub]'))) { const h = +el.dataset.hub; S = fresh(); S.s = 12; S.join = [1,1,1,1]; S.how = 'online'; if (h >= 1) S.rc = 1; if (h >= 2) { S.vid = [1,1,1,1,1]; S.items = [{ type: 'Instagram Post', cap: CAPS['Instagram Post'] }, { type: 'Instagram Story', cap: '' }]; S.sub = 1; } if (h >= 3) { S.links = ['instagram.com/reel/DfQ2x9', 'instagram.com/stories/maya.glows', '']; S.posted = 1; } render(); return; }
-  if ((el = q('[data-jump]'))) { const n0 = +el.dataset.jump, k = RANK[n0]; S = fresh(); S.s = n0; if (k >= 3) S.join = [1,1,1,1]; if (k >= 4) S.how = 'online'; if (k >= 7) S.rc = 1; if (k >= 8) { S.vid = [1,1,1,1,1]; S.items = [{ type: 'Instagram Post', cap: CAPS['Instagram Post'] }, { type: 'Instagram Story', cap: '' }]; } if (k >= 9) S.sub = 1; if (k >= 10) { S.links = ['instagram.com/reel/DfQ2x9', 'instagram.com/stories/maya.glows', '']; S.posted = 1; } if (k >= 11) S.pay = { ...DEMOPAY }; render(); return; }
+  if ((el = q('[data-jump]'))) { const n0 = +el.dataset.jump, k = RANK[n0]; S = fresh(); S.s = n0; if (n0 === 4) S.cel = 1; if (k >= 3) S.join = [1,1,1,1]; if (k >= 4) S.how = 'online'; if (k >= 7) S.rc = 1; if (k >= 8) { S.vid = [1,1,1,1,1]; S.items = [{ type: 'Instagram Post', cap: CAPS['Instagram Post'] }, { type: 'Instagram Story', cap: '' }]; } if (k >= 9) S.sub = 1; if (k >= 10) { S.links = ['instagram.com/reel/DfQ2x9', 'instagram.com/stories/maya.glows', '']; S.posted = 1; } if (k >= 11) S.pay = { ...DEMOPAY }; render(); return; }
   if (q('[data-reset]')) { S = fresh(); render(); return; }
-  if ((el = q('[data-go]'))) { if (el.disabled) return; if (el.id === 'submit') S.posted = 1; if (+el.dataset.go === 7) S.sub = 1; S.hint = 0; S.s = +el.dataset.go; S.sheet = null; S.add = null; const m = el.dataset.toast; render(); if (m) toast(m); return; }
+  if ((el = q('[data-go]'))) { if (el.disabled) return; if (el.id === 'submit') S.posted = 1; if (+el.dataset.go === 7) S.sub = 1; S.hint = 0; S.s = +el.dataset.go; if (S.s === 4) S.cel = 1; S.sheet = null; S.add = null; const m = el.dataset.toast; render(); if (m) toast(m); return; }
   if (q('[data-back]') && S.pf) { S.pf = null; render(); return; }
   if (q('[data-back]') && S.add) { S.add = null; render(); return; }
   if (q('[data-back]')) { S.hint = 0; S.s = S.s === 3 ? 1 : S.s === 4 ? 3 : S.s === 12 ? 4 : [5, 6, 7, 8, 11].includes(S.s) ? 12 : S.s - 1; S.sheet = null; render(); return; }

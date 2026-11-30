@@ -147,5 +147,37 @@ rep("else if (a === 'pay-change') {", """else if (a === 'step2') { S.hint = 0; S
     else if (a === 'pay-change') {""")
 rep("""document.querySelector(`[data-jump="${k === 'ps' ? 10 : S.s}"]`).click(); return; }""", """if (k === 'ps') document.querySelector('[data-jump="10"]').click(); else { const cur = S.s; S.pay = v === 'saved' ? { ...DEMOPAY } : (cur === 9 || cur === 10 ? S.pay : null); render(); } return; }""")
 
+# ---------- "You're in!" as a moment, not a header (Julia, Nov 30) ----------
+# Joining plays a short celebration over the screen (check pops, confetti falls, about 2 seconds), then it clears.
+# The screen underneath is just Time to shop and the deadline. Coming back to it later does not replay it.
+a0 = s.index('<div class="in-h"><span class="rdy-ok">'); a1 = s.index('</div>', s.index("<h2>You're in!</h2>", a0)) + len('</div>')
+assert s.count('<div class="in-h"><span class="rdy-ok">') == 1
+s = s[:a0] + s[a1:]
+CONF = ''.join('<i style="left:%d%%;background:%s;--r:%ddeg;--d:%dms;--x:%dpx"></i>' % c for c in [
+    (6,'#7a5cfa',20,0,-18),(14,'#f3d55b',-30,120,10),(22,'#18906c',45,60,-8),(30,'#c05ff0',10,200,14),(38,'#ffb199',-20,30,-12),
+    (46,'#7a5cfa',60,160,6),(54,'#e4ffa9',-45,90,-16),(62,'#18906c',25,220,12),(70,'#f3d55b',70,40,-6),(78,'#c05ff0',-15,180,18),
+    (86,'#ffb199',35,110,-10),(94,'#7a5cfa',-60,10,8),(10,'#18906c',15,300,12),(50,'#f3d55b',-25,340,-14),(90,'#c05ff0',50,280,6)])
+CEL = ('<div class="cel" aria-live="polite"><div class="cel-conf" aria-hidden="true">' + CONF + '</div>'
+       '<span class="cel-ok"><svg width="36" height="36" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+       "<h2>You're in!</h2><p>Your spot in the Phyla collab is saved.</p></div>")
+rep("const SB = ", "const CEL = " + repr(CEL) + ";\nconst SB = ")
+rep("+ '<div class=\"toast\" id=\"toast\" role=\"status\"></div>';", "+ '<div class=\"toast\" id=\"toast\" role=\"status\"></div>';\n  if (S.cel && base === 4) { el.insertAdjacentHTML('beforeend', CEL); S.cel = 0; }")
+rep("S.hint = 0; S.s = +el.dataset.go; S.sheet = null;", "S.hint = 0; S.s = +el.dataset.go; if (S.s === 4) S.cel = 1; S.sheet = null;")
+rep("S = fresh(); S.s = n0; if (k >= 3) S.join", "S = fresh(); S.s = n0; if (n0 === 4) S.cel = 1; if (k >= 3) S.join")
+rep("</style>", """/* "You're in!" moment */
+.cel { position: absolute; inset: 0; z-index: 30; background: #fff; display: grid; place-content: center; justify-items: center; text-align: center; gap: 8px; padding: 0 32px; overflow: hidden; pointer-events: none; animation: celOut .45s ease 1.9s forwards; }
+.cel h2 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.4px; margin-top: 12px; animation: celUp .4s ease .25s both; }
+.cel p { font-size: 16px; line-height: 22px; color: var(--medium); animation: celUp .4s ease .35s both; }
+.cel-ok { width: 72px; height: 72px; border-radius: 50%; background: #18906c; display: grid; place-items: center; animation: celPop .5s cubic-bezier(.2,1.4,.4,1) both; }
+.cel-conf { position: absolute; inset: 0; }
+.cel-conf i { position: absolute; top: -20px; width: 7px; height: 15px; border-radius: 2px; transform: rotate(var(--r)); animation: celFall 1.7s cubic-bezier(.3,.6,.5,1) var(--d) both; }
+@keyframes celPop { from { transform: scale(.3); opacity: 0; } }
+@keyframes celUp { from { transform: translateY(10px); opacity: 0; } }
+@keyframes celFall { from { opacity: 1; } to { transform: translate(var(--x), 560px) rotate(calc(var(--r) + 220deg)); opacity: .9; } }
+@keyframes celOut { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .cel-ok, .cel h2, .cel p { animation: none; } .cel-conf { display: none; } }
+.shop-pic { height: 184px !important; } .buy h2.shop-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 14px !important; } .buy .dl { margin-top: 20px !important; }
+</style>""")
+
 (p / 'creator-v3.html').write_text(s, encoding='utf-8')
 print('src/creator-v3.html', len(s))
