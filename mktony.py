@@ -91,6 +91,8 @@ css = r'''
 .vp-list .link { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(108,71,255,.35); margin-left: 4px; } .vp-list .link:hover { text-decoration-color: currentColor; } .vp-list .link:focus-visible { outline: none; text-decoration-color: currentColor; }
 /* How it works row: quiet grey hover, title stays black, no purple box after a click */
 .how-details summary { transition: background .12s; } .how-details summary:hover { background: var(--page); } .how-details summary:hover .h3 { color: var(--ink); } .how-details summary:hover .chev-d { color: var(--ink-2); } .how-details summary:focus-visible { outline: none; background: var(--page); }
+/* Add creators sits right after the numbers, not pushed to the far right */
+.strip-cta { margin-left: 0; } .strip-cta .btn { padding: 8px 16px; }
 /* number stepper: 32px control instead of 40px */
 .num-input { border-radius: 8px; } .num-input button { width: 30px; height: 32px; } .num-input button svg { width: 14px; height: 14px; } .num-input input { width: 44px; height: 32px; font-size: 14px; }
 .head-top { margin-bottom: 12px; }
