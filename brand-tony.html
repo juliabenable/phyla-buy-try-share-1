@@ -646,7 +646,6 @@ img { max-width: 100%; display: block; }
 .brief-btn { border-color: var(--line); color: var(--ink); font-weight: 500; } .brief-btn:hover { background: #F7F7F8; }
 .vps { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
 .vp { border-radius: 12px; align-items: center; }
-.vp-check { color: var(--ink); } .vp-check .ck { width: 18px; height: 18px; }
 .vp-posts { display: flex; gap: 6px; flex: none; }
 .modal { border-radius: 16px; } .choice, .paybox, .camp { border-radius: 12px; }
 .sim a { color: var(--sim-muted); font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 6px 11px; white-space: nowrap; text-decoration: none; }
@@ -1078,8 +1077,8 @@ img { max-width: 100%; display: block; }
   function vpCard(x) {
     return '<button class="vp" data-action="post" data-id="' + x.id + '" aria-label="Open ' + esc(x.name) + '’s purchase and post">' +
       '<span class="vp-main"><span class="creator">' + avatar(x) + '<span style="min-width:0"><span class="cname">' + esc(x.name) + '</span><span class="chandle">' + esc(x.handle) + "</span></span></span>" +
-      '<span class="vp-check"><span class="ck">' + ic("check") + "</span>Bought " + dateOf(x.buyDay) + "</span>" +
-      '<span class="vp-meta">' + (nP() > 1 ? esc(productOf(x).name) + " · " : "") + "Posted " + dateOf(x.postDay) + " · Receipt verified</span></span>" +
+      '<span class="vp-check"><span class="ck">' + ic("check") + "</span>Verified purchase and post</span>" +
+      '<span class="vp-meta">' + (nP() > 1 ? esc(productOf(x).name) + " · " : "") + "Bought " + dateOf(x.buyDay) + " · Posted " + dateOf(x.postDay) + "</span></span>" +
       '<span class="vp-posts"><span class="vp-post">' + thumb(x, "reel") + "</span>" + (x.platform === "tiktok" ? "" : '<span class="vp-post">' + thumb(x, "story") + "</span>") + "</span>" +
       "</button>";
   }

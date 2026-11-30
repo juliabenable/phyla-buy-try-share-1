@@ -39,11 +39,7 @@ rep('if (!el || reduceMotion()) return;', 'return; /* no confetti in the portal 
 # portal wording
 rep('<span class="pill live"><span class="dot"></span>Live</span>', '<span class="pill live"><span class="dot"></span>Active</span>')
 rep('"View brief</button>', '"See brief</button>')
-# completed cards: the bought date leads, reel and story both shown (Julia, Nov 28)
-rep("""'<span class="vp-check"><span class="ck">' + ic("check") + "</span>Verified purchase and post</span>" +""",
-    """'<span class="vp-check"><span class="ck">' + ic("check") + "</span>Bought " + dateOf(x.buyDay) + "</span>" +""")
-rep("""(nP() > 1 ? esc(productOf(x).name) + " · " : "") + "Bought " + dateOf(x.buyDay) + " · Posted " + dateOf(x.postDay) + "</span></span>" +""",
-    """(nP() > 1 ? esc(productOf(x).name) + " · " : "") + "Posted " + dateOf(x.postDay) + " · Receipt verified</span></span>" +""")
+# completed cards: reel and story both shown (Julia, Nov 28); Tony's "Verified purchase and post" line kept
 rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
     """'<span class="vp-posts"><span class="vp-post">' + thumb(x, "reel") + "</span>" + (x.platform === "tiktok" ? "" : '<span class="vp-post">' + thumb(x, "story") + "</span>") + "</span>" +""")
 
@@ -71,7 +67,6 @@ css = r'''
 .brief-btn { border-color: var(--line); color: var(--ink); font-weight: 500; } .brief-btn:hover { background: #F7F7F8; }
 .vps { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
 .vp { border-radius: 12px; align-items: center; }
-.vp-check { color: var(--ink); } .vp-check .ck { width: 18px; height: 18px; }
 .vp-posts { display: flex; gap: 6px; flex: none; }
 .modal { border-radius: 16px; } .choice, .paybox, .camp { border-radius: 12px; }
 .sim a { color: var(--sim-muted); font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 6px 11px; white-space: nowrap; text-decoration: none; }
