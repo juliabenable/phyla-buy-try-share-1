@@ -112,6 +112,8 @@ css = r'''
 .head-actions .brief-btn { color: var(--brand); border-color: #CFC6FB; font-weight: 600; padding: 10px 18px; } .head-actions .brief-btn:hover { background: #F7F7F8; }
 /* top row: See brief and the back link share the same top edge */
 .head-top { align-items: flex-start; }
+/* small ticks in the verified list: the same green as the big badge above them, and a tick large enough to read */
+.vp-list .ck { color: #34A86B; } .vp-list .ck .ico { width: 12px; height: 12px; stroke-width: 3; }
 /* number stepper: 32px control instead of 40px */
 .num-input { border-radius: 8px; } .num-input button { width: 30px; height: 32px; } .num-input button svg { width: 14px; height: 14px; } .num-input input { width: 44px; height: 32px; font-size: 14px; }
 .head-top { margin-bottom: 12px; }
