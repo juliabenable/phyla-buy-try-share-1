@@ -1050,7 +1050,7 @@ img { max-width: 100%; display: block; }
     }
 
     // Queue: one spot per creator, done first, then in flight, then open spots. Each batch shows its funnel.
-    h += '<div class="card"><div class="queue-head"><div><h2 class="h3">Queued up</h2></div></div><div class="batches">';
+    h += '<div class="card" hidden><div class="queue-head"><div><h2 class="h3">Queued up</h2></div></div><div class="batches">';
     const rank = { done: 0, post: 1, shop: 2, queue: 3 };
     S.purchases.forEach((p, bi) => {
       const list = creators.filter((x) => x.batch === bi);
@@ -1162,7 +1162,7 @@ img { max-width: 100%; display: block; }
         '<h2 class="h2" style="margin-top:8px">Great, ' + o.n + " creators are queued up</h2>" +
         '<p style="margin:0;font-size:15px;color:var(--ink-2)">That\'s ' + o.n + " people about to buy " + esc(BRAND) + " from " + esc(fromWhere()) + " and post about it!</p>" +
         '<p class="small muted" style="margin:0;max-width:380px">' + (c.total > o.n ? "You now have " + c.total + " in this campaign. " : "") + "We start inviting them now. You'll get a roundup every week and an email when they're all done.</p>" +
-        '<button class="btn primary lg" style="margin-top:8px" data-action="see-queue">See who’s queued up</button></div>';
+        '<button class="btn primary lg" style="margin-top:8px" data-action="see-queue">See the campaign</button></div>';
     }
     // pick
     const bal = creditBalance();

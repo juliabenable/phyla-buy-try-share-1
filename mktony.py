@@ -47,6 +47,10 @@ rep("""(nP() > 1 ? esc(productOf(x).name) + " · " : "") + "Bought " + dateOf(x.
 rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
     """'<span class="vp-posts"><span class="vp-post">' + thumb(x, "reel") + "</span>" + (x.platform === "tiktok" ? "" : '<span class="vp-post">' + thumb(x, "story") + "</span>") + "</span>" +""")
 
+# no "Queued up" row of creator faces (Julia, Nov 30)
+rep("""h += '<div class="card"><div class="queue-head">""", """h += '<div class="card" hidden><div class="queue-head">""")
+rep('data-action="see-queue">See who’s queued up</button>', 'data-action="see-queue">See the campaign</button>')
+
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
