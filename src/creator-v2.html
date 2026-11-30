@@ -474,7 +474,7 @@ const ffoot = (label, ok, attrs) => `<div class="ffoot"><div class="due"><div><s
 const cks = (list, vals, key) => `<div class="ag" role="group">${list.map(([ic, t, d], i) => `<button class="ag-row" role="checkbox" aria-checked="${!!vals[i]}" data-ck="${key}:${i}">${ic}<span class="ag-t"><b>${t}</b><span>${d}</span></span><span class="ag-ck"><img src="m/ag-check.svg" width="24" height="24" alt=""></span></button>`).join('')}</div>`;
 const agHead = (title, vals, cls) => `<div class="ag-h ${cls || ''}"><b>${title}</b><span>${vals.filter(Boolean).length}/${vals.length}</span></div>`;
 const pcard = `<div class="pc"><img src="m/sheet-thumb.jpg" alt=""><div><b>Acne Phage Serum</b><span>Phyla</span><em><strong>$55</strong> value · Fully reimbursed</em></div></div>`;
-const TARGET_URL = 'https://www.target.com/s?searchTerm=phyla+acne+phage+serum';
+const TARGET_URL = 'https://www.target.com/p/phyla-phage-anti-acne-serum-4-4oz-beauty-studio/-/A-1011135543';
 const tlink = `<a class="olink" href="${TARGET_URL}" target="_blank" rel="noopener">See it on Target.com<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h6v6M12 4l-7.5 7.5"/></svg></a>`;
 
 const TYPES = ['Instagram Post', 'Instagram Story', 'TikTok'];
