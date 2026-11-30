@@ -640,15 +640,18 @@ img { max-width: 100%; display: block; }
 /* View receipt: a quiet underlined link; the pop-up focuses it on open, so no focus box here */
 .vp-list .link { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(108,71,255,.35); margin-left: 4px; } .vp-list .link:hover { text-decoration-color: currentColor; } .vp-list .link:focus-visible { outline: none; text-decoration-color: currentColor; }
 /* How it works row: quiet grey hover, title stays black, no purple box after a click */
-.how-details { overflow: hidden; } .how-details summary, .how-details[open] summary { border-radius: 0; } .how-details summary { transition: background .12s; } .how-details summary:hover { background: var(--page); } .how-details summary:hover .h3 { color: var(--ink); } .how-details summary:hover .chev-d { color: var(--ink-2); } .how-details summary:focus-visible { outline: none; background: var(--page); }
+.how-details { overflow: hidden; } .how-details summary, .how-details[open] summary { border-radius: 0; } .how-details summary:hover .h3 { color: var(--ink); } .how-details summary:focus-visible { outline: none; }
 /* Add creators sits right after the numbers, not pushed to the far right */
 .strip-cta { margin-left: auto; } .strip-cta .btn { padding: 8px 16px; }
 /* no purple hovers (Julia, Nov 30): hover = darker grey border, soft shadow or grey fill; only the purple button itself darkens */
 .back:hover { color: var(--ink); }
 .spot.done[data-action]:hover img, .spot.flight[data-action]:hover img { outline: 2px solid #B9B9B9; outline-offset: 1px; }
-.vp:hover, .camp:hover, .choice:hover, .opt:hover { border-color: #B9B9B9; }
-.new-camp:hover .nc-tile { background: var(--brand-tint); } .new-camp:hover .nc-btn { background: #F7F7F8; border-color: var(--line); }
-.new-camp:hover { border-color: #B9B9B9; }
+/* one hover for every clickable card and row: a faint grey fill, nothing else moves or changes color */
+.camp:hover, .new-camp:hover, .vp:hover, .how-details summary:hover { background: #FAFAFB; border-color: var(--line); box-shadow: var(--shadow-card); }
+.how-details summary:hover { box-shadow: none; }
+.choice:hover, .opt:hover { border-color: #B9B9B9; }
+.new-camp:hover .nc-tile { background: var(--brand-tint); } .new-camp:hover .nc-btn { background: #fff; border-color: var(--line); }
+
 .tip:hover, .tip:focus-visible { color: var(--ink); }
 .reel:hover .thumb { outline: 2px solid #B9B9B9; outline-offset: 2px; }
 /* See brief, more prominent (Julia, Nov 30): purple text and outline, heavier, a little larger; hover stays neutral */
