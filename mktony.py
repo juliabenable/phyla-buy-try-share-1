@@ -103,6 +103,8 @@ css = r'''
 .new-camp:hover { border-color: #B9B9B9; }
 .tip:hover, .tip:focus-visible { color: var(--ink); }
 .reel:hover .thumb { outline: 2px solid #B9B9B9; outline-offset: 2px; }
+/* See brief, more prominent (Julia, Nov 30): purple text and outline, heavier, a little larger; hover stays neutral */
+.head-actions .brief-btn { color: var(--brand); border-color: #CFC6FB; font-weight: 600; padding: 10px 18px; } .head-actions .brief-btn:hover { background: #F7F7F8; }
 /* number stepper: 32px control instead of 40px */
 .num-input { border-radius: 8px; } .num-input button { width: 30px; height: 32px; } .num-input button svg { width: 14px; height: 14px; } .num-input input { width: 44px; height: 32px; font-size: 14px; }
 .head-top { margin-bottom: 12px; }
@@ -125,7 +127,7 @@ css = r'''
 .done-sub { color: var(--muted); }
 .flight-num { font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
 /* numbers bar: Tony's box, back under the product (Julia, Nov 30). Same width as the cards below, light grey fill, no border, Add creators at its right end */
-.strip { background: var(--page); border: 0; border-radius: 16px; padding: 14px 16px 14px 24px; margin-top: 24px; gap: 28px; max-width: 1136px; }
+.strip { background: var(--page); border: 0; border-radius: 16px; padding: 22px 20px 22px 28px; margin-top: 24px; gap: 28px; max-width: 1136px; }
 .strip-div { background: var(--line-soft); }
 .head-id > div:last-child { flex: 1; }
 /* header lines up with the content below: same 1136px column, so See brief and Add creators end where the cards end */
