@@ -643,6 +643,14 @@ img { max-width: 100%; display: block; }
 .how-details { overflow: hidden; } .how-details summary, .how-details[open] summary { border-radius: 0; } .how-details summary { transition: background .12s; } .how-details summary:hover { background: var(--page); } .how-details summary:hover .h3 { color: var(--ink); } .how-details summary:hover .chev-d { color: var(--ink-2); } .how-details summary:focus-visible { outline: none; background: var(--page); }
 /* Add creators sits right after the numbers, not pushed to the far right */
 .strip-cta { margin-left: 0; } .strip-cta .btn { padding: 8px 16px; }
+/* no purple hovers (Julia, Nov 30): hover = darker grey border, soft shadow or grey fill; only the purple button itself darkens */
+.back:hover { color: var(--ink); }
+.spot.done[data-action]:hover img, .spot.flight[data-action]:hover img { outline: 2px solid #B9B9B9; outline-offset: 1px; }
+.vp:hover, .camp:hover, .choice:hover, .opt:hover { border-color: #B9B9B9; }
+.new-camp:hover .nc-tile { background: var(--brand-tint); } .new-camp:hover .nc-btn { background: #F7F7F8; border-color: var(--line); }
+.new-camp:hover { border-color: #B9B9B9; }
+.tip:hover, .tip:focus-visible { color: var(--ink); }
+.reel:hover .thumb { outline: 2px solid #B9B9B9; outline-offset: 2px; }
 /* number stepper: 32px control instead of 40px */
 .num-input { border-radius: 8px; } .num-input button { width: 30px; height: 32px; } .num-input button svg { width: 14px; height: 14px; } .num-input input { width: 44px; height: 32px; font-size: 14px; }
 .head-top { margin-bottom: 12px; }
