@@ -57,8 +57,6 @@ rep("""'<div class="strip-cta"><button class="btn primary lg" data-action="open-
 rep('tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)', 'tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", true)')
 
 # buttons move from the back-link row to the title row, right-aligned with the campaign name, like the portal header (Julia, Nov 30)
-rep(r'''<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button>" + '<button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +''', r'''</div>' +''')
-rep(r'''"</h1>" + statusPill(c) + "</div>" +''', r'''"</h1>" + statusPill(c) + '<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + 'See brief</button><button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +''')
 # the brief is a PDF (Julia, Nov 30): a file row with Download, and the page shown as a PDF preview
 rep(r'''<div class="brief-doc"><div class="small muted" style="display:flex;gap:8px;align-items:center">''', r'''<div class="pdf-view"><div class="pdf-page"><div class="pdf-brand">''')
 rep(r'''<li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div>' +''', r'''<li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div></div>' +''')

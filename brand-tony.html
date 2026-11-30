@@ -970,8 +970,8 @@ img { max-width: 100%; display: block; }
         '<p class="sub">Get people to buy your product from retailers and sites you designate. Have them try it and post about their experience on social. Benable handles everything end to end.</p></div>' +
         "</div>";
     } else {
-      head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button></div>' +
-        '<div class="head-id">' + idTiles() + '<div style="min-width:0"><div class="title-row"><h1 class="title">' + esc(CAMPAIGN.name) + "</h1>" + statusPill(c) + '<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + 'See brief</button><button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +
+      head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button><div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button>" + '<button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +
+        '<div class="head-id">' + idTiles() + '<div style="min-width:0"><div class="title-row"><h1 class="title">' + esc(CAMPAIGN.name) + "</h1>" + statusPill(c) + "</div>" +
         '<p class="sub">Creators buy ' + esc(whatPhrase()) + " from " + esc(fromWhereLong()) + ", post about it on Instagram or TikTok, and get paid back.</p>" + stripHtml(c) + "</div></div>";
     }
   }
