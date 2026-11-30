@@ -55,6 +55,8 @@ rep('''<div class="strip-cta"><button class="btn primary lg" data-action="open-a
 
 # status pill when every creator is done reads Completed (Julia, Nov 30)
 rep('<span class="pill done">Nothing in flight</span>', '<span class="pill done">Completed</span>')
+# "queued up" pop-up: open spots, not creator photos; nobody has been invited yet, so it matches the Queued up row on the page (Julia, Nov 30)
+rep("""'<span class="spot shop new" style="animation-delay:' + Math.min(k * 22, 1400) + 'ms">' + photoImg(x) + "</span>").join("");""", """'<span class="spot vacant new" style="animation-delay:' + Math.min(k * 22, 1400) + 'ms">' + PERSON + "</span>").join("");""")
 # creator pop-up: the story has no Instagram link; stories are gone after 24 hours, so the screenshot is the record (Julia, Nov 30)
 
 # buttons move from the back-link row to the title row, right-aligned with the campaign name, like the portal header (Julia, Nov 30)

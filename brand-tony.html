@@ -1208,7 +1208,7 @@ img { max-width: 100%; display: block; }
     if (o.step === "queued") {
       const c = counts(S.day);
       const fresh = creators.filter((x) => x.batch === S.purchases.length - 1);
-      const dots = fresh.slice(0, 100).map((x, k) => '<span class="spot shop new" style="animation-delay:' + Math.min(k * 22, 1400) + 'ms">' + photoImg(x) + "</span>").join("");
+      const dots = fresh.slice(0, 100).map((x, k) => '<span class="spot vacant new" style="animation-delay:' + Math.min(k * 22, 1400) + 'ms">' + PERSON + "</span>").join("");
       return '<div class="queued-hero"><div class="spots">' + dots + (o.n > 100 ? '<span class="spot shop new" style="width:auto;padding:0 10px;animation-delay:1400ms">+' + (o.n - 100) + "</span>" : "") + "</div>" +
         '<h2 class="h2" style="margin-top:8px">Great, ' + o.n + " creators are queued up</h2>" +
         '<p style="margin:0;font-size:15px;color:var(--ink-2)">That\'s ' + o.n + " people about to buy " + esc(BRAND) + " from " + esc(fromWhere()) + " and post about it!</p>" +
