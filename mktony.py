@@ -31,7 +31,7 @@ rep('const pin = (qid) => { if (isAnswered(qid)) return "";', 'const pin = (qid)
 rep("""'<span class="sep"></span><button data-action="pins">' + (S.showPins ? "Hide pins" : "Show pins") + '</button><button class="qbtn" data-action="q">Questions for Tony <span class="tnum" style="opacity:.6">' + answeredCount() + "/" + QS.length + "</span></button>";""",
     """'<span class="sep"></span><a href="brand-tony-original.html">Tony\\'s original</a><a href="brand-v2.html">Julia\\'s version</a>';""")
 rep('  render();\n  initDb();', '  render();')
-# emoji kept, but small and inside a soft tinted circle (Julia, Nov 30); no confetti
+# emoji kept, plain and label-sized, no circle (tinted circles REJECTED by Julia, Nov 30); no confetti
 s = s.replace('<span class="emo" aria-hidden="true">🎉</span>', '<span class="emo eb ok" aria-hidden="true">🎉</span>').replace('<span class="emo" aria-hidden="true">✈️</span>', '<span class="emo eb fl" aria-hidden="true">✈️</span>')
 assert s.count('emo eb ok') >= 2 and s.count('emo eb fl') == 2
 rep('(c.done ? CONFETTI : "")', '""')
@@ -57,12 +57,8 @@ css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
 .done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
-.eb { width: 28px; height: 28px; border-radius: 999px; display: inline-grid; place-items: center; font-size: 14px; line-height: 1; flex: none; }
-.eb.ok { background: var(--green-tint); } .eb.fl { background: var(--brand-tint); }
-/* header strip: the badge sits to the left of each stat, centered on its two lines */
-.strip-stat { position: relative; padding-left: 52px; }
-.strip-label .eb { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; font-size: 19px; }
-.toast .t-ico .eb { width: auto; height: auto; background: none; }
+/* emoji: plain, no circle, sized like the label text and sitting just before it */
+.eb { font-size: 15px; line-height: 1; flex: none; }
 .done-top, .done-hero .done-top, .done-hero:not(.lit) .done-top, .flight-top, .strip-label { font-size: 13px; font-weight: 500; color: var(--muted); gap: 8px; }
 .done-big, .done-hero:not(.lit) .done-big { font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
 .done-hero:not(.lit) .done-big { color: #C4C7CE; }
