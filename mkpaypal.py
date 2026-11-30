@@ -83,7 +83,7 @@ const pfScreen = () => { const f = S.pf, v = f.m === 'Venmo'; return `${SB}<div 
     </div></div><div class="foot" style="padding:12px 16px 0;box-shadow:none"><button class="cta full" id="pfsave" data-act="pf-save" style="margin-bottom:16px;font-size:14px" ${pfOk() ? '' : 'disabled'}>Save</button><div class="home"></div></div>`; };
 /* Done screen card: confirms where the money goes, or catches a creator who skipped the step */
 const yayPay = () => S.pay
-  ? `<div class="yay-pay"><small>Your money back</small><b>On its way to your ${S.pay.m}</b><span>${S.pay.id} · $55 + tax, in 1 to 3 business days.</span><button class="pm-chg" data-act="pay-change">Change account</button></div>`
+  ? `<div class="yay-pay"><small>Your money back</small><b>On its way to your ${S.pay.m}</b><span>${S.pay.id} · $55 + tax, in 1 to 3 business days.</span></div>`
   : `<div class="yay-pay"><small>One last thing</small><b>Where should we pay you back?</b><span>Your $55 + tax is ready. Add an account and we send it in 1 to 3 business days.</span><div class="pm-list">${pmRow('PayPal')}${pmRow('Venmo')}</div></div>`;
 /* Share your link banner: the four states from Figma, plus "add an account" */
 const payBanner = () => { const m = S.pay && S.pay.m;
