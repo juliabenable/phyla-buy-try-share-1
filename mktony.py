@@ -60,7 +60,7 @@ rep('tile("story", "Instagram story", "A screenshot, since stories disappear aft
 rep(r'''<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button>" + '<button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +''', r'''</div>' +''')
 rep(r'''"</h1>" + statusPill(c) + "</div>" +''', r'''"</h1>" + statusPill(c) + '<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + 'See brief</button><button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +''')
 # the brief is a PDF (Julia, Nov 30): a file row with Download, and the page shown as a PDF preview
-rep(r'''<div class="brief-doc"><div class="small muted" style="display:flex;gap:8px;align-items:center">''', r'''<div class="pdf-file"><span class="pdf-ic">PDF</span><div><b>phyla-buy-try-share-brief.pdf</b><span>1 page · the same brief every creator gets</span></div><button class="btn" data-action="noop">Download</button></div><div class="pdf-view"><div class="pdf-page"><div class="pdf-brand">''')
+rep(r'''<div class="brief-doc"><div class="small muted" style="display:flex;gap:8px;align-items:center">''', r'''<div class="pdf-view"><div class="pdf-page"><div class="pdf-brand">''')
 rep(r'''<li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div>' +''', r'''<li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div></div>' +''')
 rep(r'''<p class="small muted" style="margin:4px 0 0">The same brief every creator gets</p>''', r'''<p class="small muted" style="margin:4px 0 0">What creators follow to buy, film and post</p>''')
 # no icon on Request changes
