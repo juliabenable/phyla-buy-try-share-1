@@ -50,11 +50,11 @@ css = r'''
 .sh-h--row > div { display: grid; gap: 4px; }
 .sh-n { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 /* deadline block */
-.dl { display: flex; align-items: center; gap: 12px; background: #f7f5fd; border-radius: 16px; padding: 14px 16px; }
-.dl b { font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -.3px; color: var(--text); white-space: nowrap; }
-.dl span { font-size: 13px; line-height: 17px; color: var(--medium); }
+.dl { display: grid; gap: 2px; background: #f7f5fd; border-radius: 16px; padding: 16px 18px; }
+.dl b { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.3px; color: var(--text); white-space: nowrap; }
+.dl span { font-size: 14px; line-height: 20px; color: var(--medium); }
 .buy .dl { margin-top: 24px; }
-.buy-back { margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--medium); }
+.buy-back { margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--medium); text-align: center; }
 /* hub: 2 steps to get reimbursed */
 .hub h2.hub-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; }
 .hub .dl { margin: 16px 0 20px; }
@@ -90,8 +90,7 @@ rep("""`<div class="sh-h"><h2>Before you join</h2><p>A few things to confirm. Ta
 block('  /* 4 go buy it', '  /* 5 receipt', r'''  /* 4 you're in (Tony, Nov 30): just You're in + Time to shop + the link, a big deadline, Get reimbursed */ () => `${SB}${fhdr(1)}<div class="scroll"><div class="fbody buy"><div class="in-h"><span class="rdy-ok"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>You're in!</h2><p>Your spot in the Phyla collab is saved.</p></div>
       <h2>Time to shop</h2><p class="lead lg">${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h6v6M12 4l-7.5 7.5"/></svg></a>, for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</p>
       <div class="dl"><b>10 days left</b><span>Buy it and post by Monday, Dec 14.</span></div>
-      <p class="buy-back">Once you have it, come back here to get reimbursed.</p>
-    </div></div><div class="ffoot"><button class="cta full" data-go="12">Get reimbursed</button><div class="home"></div></div>`,
+    </div></div><div class="ffoot"><p class="buy-back">Once you have it, come back here.</p><button class="cta full" data-go="12">Get reimbursed</button><div class="home"></div></div>`,
 ''')
 
 # ---------- 5 receipt: comes back to the hub ----------
