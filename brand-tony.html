@@ -954,7 +954,7 @@ img { max-width: 100%; display: block; }
   /* ---------- Header ---------- */
   function statusPill(c) {
     if (!hasCreators()) return '<span class="pill ready"><span class="dot"></span>Ready for creators</span>';
-    if (c.flight === 0) return '<span class="pill done">Nothing in flight</span>';
+    if (c.flight === 0) return '<span class="pill done">Completed</span>';
     return '<span class="pill live"><span class="dot"></span>Active</span>';
   }
   // Campaign identity: the product big, the retailer as a small badge on its corner.
@@ -974,7 +974,7 @@ img { max-width: 100%; display: block; }
         '<p class="sub">Get people to buy your product from retailers and sites you designate. Have them try it and post about their experience on social. Benable handles everything end to end.</p></div>' +
         "</div>";
     } else {
-      head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button><div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button>" + '<button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +
+      head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button><div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button></div></div>" +
         '<div class="head-id">' + idTiles() + '<div style="min-width:0"><div class="title-row"><h1 class="title">' + esc(CAMPAIGN.name) + "</h1>" + statusPill(c) + "</div>" +
         '<p class="sub">Creators buy ' + esc(whatPhrase()) + " from " + esc(fromWhereLong()) + ", post about it on Instagram or TikTok, and get paid back.</p>" + stripHtml(c) + "</div></div>";
     }
@@ -1005,7 +1005,7 @@ img { max-width: 100%; display: block; }
       '<div class="strip-stat done' + (c.done ? "" : " zero") + '"><div class="strip-label"><span class="emo eb ok" aria-hidden="true">🎉</span>Done</div><div class="strip-line"><span class="strip-num tnum' + (c.done > lastDoneShown ? " bump" : "") + '">' + c.done + '</span><span class="strip-sub">confirmed purchases and posts</span></div></div>' +
       '<span class="strip-div" aria-hidden="true"></span>' +
       '<div class="strip-stat"><div class="strip-label"><span class="emo eb fl" aria-hidden="true">✈️</span>In flight</div><div class="strip-line"><span class="strip-num tnum">' + c.flight + '</span><span class="strip-sub">' + flightSub + "</span></div></div>" +
-      
+      '<div class="strip-cta"><button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div>" +
       "</div>";
   }
   // Overview: what happens when you add creators. Generic so it fits every campaign. Closed by default.
@@ -1275,7 +1275,7 @@ img { max-width: 100%; display: block; }
         '<section class="pp-sec"><p class="eyebrow">' + (tt ? "Post" : "Posts") + "</p>" +
           '<div class="pp-posts' + (tt ? " one" : "") + '">' + (tt
             ? tile("reel", "TikTok video", "Posted " + dateOf(x.postDay), true)
-            : tile("reel", "Instagram reel", "Posted " + dateOf(x.postDay), true) + tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", true)) + "</div>" +
+            : tile("reel", "Instagram reel", "Posted " + dateOf(x.postDay), true) + tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)) + "</div>" +
         "</section>" +
         '<p class="xs muted" style="margin:0">Something off? <button class="link" data-action="request" style="font-size:12px">Tell our team</button></p>' +
       "</div>" + (overlay.receipt ? receiptHtml(x) : "");

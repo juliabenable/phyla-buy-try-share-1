@@ -48,13 +48,14 @@ rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
 # Done / In flight: no box. The numbers sit in the header next to the product picture, under the description (Julia, Nov 30)
 rep("""and get paid back.</p></div></div>" + stripHtml(c);""", """and get paid back.</p>" + stripHtml(c) + "</div></div>";""")
 
-# header actions together, top right: See brief (secondary) + Add creators (primary). The stats row carries no button. (Julia, Nov 30)
+# See brief alone at the top right of the screen; Add creators sits at the right end of the numbers row, normal button size (Julia, Nov 30)
 rep("""<button class="btn brief-btn" data-action="brief">""", """<div class="head-actions"><button class="btn brief-btn" data-action="brief">""")
-rep('"See brief</button></div>"', '"See brief</button>" + \'<button class="btn primary" data-action="open-add">\' + ic("plus") + "Add creators</button></div></div>"')
-rep("""'<div class="strip-cta"><button class="btn primary lg" data-action="open-add">' + ic("plus") + "Add creators</button></div>" +""", "")
+rep('"See brief</button></div>"', '"See brief</button></div></div>"')
+rep('''<div class="strip-cta"><button class="btn primary lg" data-action="open-add">''', '''<div class="strip-cta"><button class="btn primary" data-action="open-add">''')
 
-# creator pop-up: the story gets its own "View on Instagram" link, like the reel (Julia, Nov 30)
-rep('tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)', 'tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", true)')
+# status pill when every creator is done reads Completed (Julia, Nov 30)
+rep('<span class="pill done">Nothing in flight</span>', '<span class="pill done">Completed</span>')
+# creator pop-up: the story has no Instagram link; stories are gone after 24 hours, so the screenshot is the record (Julia, Nov 30)
 
 # buttons move from the back-link row to the title row, right-aligned with the campaign name, like the portal header (Julia, Nov 30)
 # the brief is a PDF (Julia, Nov 30): a file row with Download, and the page shown as a PDF preview
