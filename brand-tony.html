@@ -630,6 +630,8 @@ img { max-width: 100%; display: block; }
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
 .done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
+/* pop-up: both View on Instagram buttons sit on the same line, whatever the caption length */
+.pp-tile .pp-link { margin-top: auto; }
 /* emoji: plain, no circle, sized like the label text and sitting just before it */
 .eb { font-size: 15px; line-height: 1; flex: none; }
 .done-top, .done-hero .done-top, .done-hero:not(.lit) .done-top, .flight-top, .strip-label { font-size: 13px; font-weight: 500; color: var(--muted); gap: 8px; }
@@ -1253,7 +1255,7 @@ img { max-width: 100%; display: block; }
         '<section class="pp-sec"><p class="eyebrow">' + (tt ? "Post" : "Posts") + "</p>" +
           '<div class="pp-posts' + (tt ? " one" : "") + '">' + (tt
             ? tile("reel", "TikTok video", "Posted " + dateOf(x.postDay), true)
-            : tile("reel", "Instagram reel", "Posted " + dateOf(x.postDay), true) + tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)) + "</div>" +
+            : tile("reel", "Instagram reel", "Posted " + dateOf(x.postDay), true) + tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", true)) + "</div>" +
         "</section>" +
         '<p class="xs muted" style="margin:0">Something off? <button class="link" data-action="request" style="font-size:12px">Tell our team</button></p>' +
       "</div>" + (overlay.receipt ? receiptHtml(x) : "");

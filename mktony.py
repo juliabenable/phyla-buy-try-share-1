@@ -53,10 +53,15 @@ rep("""<button class="btn brief-btn" data-action="brief">""", """<div class="hea
 rep('"See brief</button></div>"', '"See brief</button>" + \'<button class="btn primary" data-action="open-add">\' + ic("plus") + "Add creators</button></div></div>"')
 rep("""'<div class="strip-cta"><button class="btn primary lg" data-action="open-add">' + ic("plus") + "Add creators</button></div>" +""", "")
 
+# creator pop-up: the story gets its own "View on Instagram" link, like the reel (Julia, Nov 30)
+rep('tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)', 'tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", true)')
+
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
 .done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
+/* pop-up: both View on Instagram buttons sit on the same line, whatever the caption length */
+.pp-tile .pp-link { margin-top: auto; }
 /* emoji: plain, no circle, sized like the label text and sitting just before it */
 .eb { font-size: 15px; line-height: 1; flex: none; }
 .done-top, .done-hero .done-top, .done-hero:not(.lit) .done-top, .flight-top, .strip-label { font-size: 13px; font-weight: 500; color: var(--muted); gap: 8px; }
