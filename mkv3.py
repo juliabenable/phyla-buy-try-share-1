@@ -57,11 +57,15 @@ css = r'''
 /* You're in, on Amine's layout (Nov 30): product card, bag + where to buy, divider, deadline with a days-left pill */
 .shop-row { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; font-size: 16px; line-height: 24px; color: var(--medium); }
 .shop-row svg { flex: none; margin-top: 2px; color: var(--soft); }
+/* without dividers: one box per question. What and where to buy sit together; the deadline is its own tinted box; 28px between groups, 12px inside */
+.shopbox { background: #fcfcfc; box-shadow: inset 0 0 0 .5px var(--line); border-radius: 16px; padding: 8px 8px 14px; }
+.shopbox .pc { margin: 0; background: none; box-shadow: none; height: auto; padding: 0; }
+.shopbox .shop-row { margin: 12px 0 0; padding: 0 6px; font-size: 15px; line-height: 22px; }
 .buy hr { display: none; }   /* no divider lines on this screen (Julia, Nov 30): spacing separates the blocks */
 .buy .in-h { border-bottom: 0; padding-bottom: 8px; margin-bottom: 28px; }
 .buy h2.shop-t { margin-bottom: 12px; }
 .dl b { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); white-space: nowrap; }
-.buy .dl { margin-top: 24px; }
+.buy .dl { margin-top: 28px; }
 .buy-back { margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--medium); text-align: center; }
 /* hub: 2 steps to get reimbursed */
 .hub h2.hub-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; }
@@ -96,9 +100,9 @@ rep("""`<div class="sh-h"><h2>Before you join</h2><p>A few things to confirm. Ta
 
 # ---------- 4 You're in: simpler, big deadline, one button ----------
 block('  /* 4 go buy it', '  /* 5 receipt', r'''  /* 4 you're in (Tony, Nov 30): just You're in + Time to shop + the link, a big deadline, Get reimbursed */ () => `${SB}${fhdr(1)}<div class="scroll"><div class="fbody buy"><div class="in-h"><span class="rdy-ok"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>You're in!</h2><p>Your spot in the Phyla collab is saved.</p></div>
-      <h2 class="shop-t">Time to shop</h2><div class="pc"><img src="m/sheet-thumb.jpg" alt=""><div><b>Acne Phage Serum</b><em><strong>$55</strong> · Phyla · Target</em></div></div>
-      <p class="shop-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5 3.5 6v13.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6L18 2.5H6Z"/><path d="M3.5 6h17"/><path d="M15.5 10a3.5 3.5 0 0 1-7 0"/></svg><span>${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com</a> for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</span></p>
-      <hr><div class="dl"><div><small>Buy it and post by</small><b>Monday, Dec 14</b></div><i>10 days left</i></div>
+      <h2 class="shop-t">Time to shop</h2><div class="shopbox"><div class="pc"><img src="m/sheet-thumb.jpg" alt=""><div><b>Acne Phage Serum</b><em><strong>$55</strong> · Phyla · Target</em></div></div>
+      <p class="shop-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5 3.5 6v13.5a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6L18 2.5H6Z"/><path d="M3.5 6h17"/><path d="M15.5 10a3.5 3.5 0 0 1-7 0"/></svg><span>${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com</a> for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</span></p></div>
+      <div class="dl"><div><small>Buy it and post by</small><b>Monday, Dec 14</b></div><i>10 days left</i></div>
     </div></div><div class="ffoot"><p class="buy-back">Once you have it, come back here.</p><button class="cta full" data-go="12">Get reimbursed</button><div class="home"></div></div>`,
 ''')
 
