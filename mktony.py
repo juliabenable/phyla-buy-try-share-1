@@ -31,9 +31,9 @@ rep('const pin = (qid) => { if (isAnswered(qid)) return "";', 'const pin = (qid)
 rep("""'<span class="sep"></span><button data-action="pins">' + (S.showPins ? "Hide pins" : "Show pins") + '</button><button class="qbtn" data-action="q">Questions for Tony <span class="tnum" style="opacity:.6">' + answeredCount() + "/" + QS.length + "</span></button>";""",
     """'<span class="sep"></span><a href="brand-tony-original.html">Tony\\'s original</a><a href="brand-v2.html">Julia\\'s version</a>';""")
 rep('  render();\n  initDb();', '  render();')
-# no emoji, no confetti
-s = s.replace('<span class="emo" aria-hidden="true">🎉</span>', '<i class="sdot ok" aria-hidden="true"></i>').replace('<span class="emo" aria-hidden="true">✈️</span>', '<i class="sdot fl" aria-hidden="true"></i>')
-assert '🎉' not in s and '✈️' not in s
+# emoji kept, but small and inside a soft tinted circle (Julia, Nov 30); no confetti
+s = s.replace('<span class="emo" aria-hidden="true">🎉</span>', '<span class="emo eb ok" aria-hidden="true">🎉</span>').replace('<span class="emo" aria-hidden="true">✈️</span>', '<span class="emo eb fl" aria-hidden="true">✈️</span>')
+assert s.count('emo eb ok') >= 2 and s.count('emo eb fl') == 2
 rep('(c.done ? CONFETTI : "")', '""')
 rep('if (!el || reduceMotion()) return;', 'return; /* no confetti in the portal */')
 # portal wording
@@ -48,11 +48,21 @@ rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
 # Done / In flight: no box. The numbers sit in the header next to the product picture, under the description (Julia, Nov 30)
 rep("""and get paid back.</p></div></div>" + stripHtml(c);""", """and get paid back.</p>" + stripHtml(c) + "</div></div>";""")
 
+# header actions together, top right: See brief (secondary) + Add creators (primary). The stats row carries no button. (Julia, Nov 30)
+rep("""<button class="btn brief-btn" data-action="brief">""", """<div class="head-actions"><button class="btn brief-btn" data-action="brief">""")
+rep('"See brief</button></div>"', '"See brief</button>" + \'<button class="btn primary" data-action="open-add">\' + ic("plus") + "Add creators</button></div></div>"')
+rep("""'<div class="strip-cta"><button class="btn primary lg" data-action="open-add">' + ic("plus") + "Add creators</button></div>" +""", "")
+
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
 .done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
-.sdot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex: none; } .sdot.ok { background: #34A86B; } .sdot.fl { background: var(--brand); }
+.eb { width: 28px; height: 28px; border-radius: 999px; display: inline-grid; place-items: center; font-size: 14px; line-height: 1; flex: none; }
+.eb.ok { background: var(--green-tint); } .eb.fl { background: var(--brand-tint); }
+/* header strip: the badge sits to the left of each stat, centered on its two lines */
+.strip-stat { position: relative; padding-left: 52px; }
+.strip-label .eb { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; font-size: 19px; }
+.toast .t-ico .eb { width: auto; height: auto; background: none; }
 .done-top, .done-hero .done-top, .done-hero:not(.lit) .done-top, .flight-top, .strip-label { font-size: 13px; font-weight: 500; color: var(--muted); gap: 8px; }
 .done-big, .done-hero:not(.lit) .done-big { font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
 .done-hero:not(.lit) .done-big { color: #C4C7CE; }
@@ -74,7 +84,9 @@ css = r'''
 .fan-item { box-shadow: 0 4px 12px rgba(0,0,0,.10); }
 .btn { border-radius: 10px; border-color: var(--line); } .btn.lg { border-radius: 10px; padding: 11px 20px; font-size: 14px; }
 .brief-btn { border-color: var(--line); color: var(--ink); font-weight: 500; } .brief-btn:hover { background: #F7F7F8; }
-.vps { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.vps { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+.vp-check { white-space: nowrap; }
+@media (max-width: 520px) { .vps { grid-template-columns: minmax(0, 1fr); } .vp-check { white-space: normal; } }
 .vp { border-radius: 12px; align-items: center; }
 .vp-posts { display: flex; gap: 6px; flex: none; }
 .modal { border-radius: 16px; } .choice, .paybox, .camp { border-radius: 12px; }
