@@ -632,6 +632,22 @@ img { max-width: 100%; display: block; }
 .done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
 /* pop-up: both View on Instagram buttons sit on the same line, whatever the caption length */
 .pp-tile .pp-link { margin-top: auto; }
+/* campaign header numbers: no emoji and no Done / In flight headers, just the number and its words (Julia, Nov 30) */
+.strip-label { display: none; }
+.strip { gap: 32px; }
+.title-row { row-gap: 12px; } .title-row .head-actions { margin-left: auto; flex-wrap: nowrap; }
+.head-actions .btn { padding: 8px 16px; }
+.head-top { margin-bottom: 12px; }
+/* brief as a PDF */
+.pdf-file { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.pdf-ic { width: 36px; height: 44px; border-radius: 6px; background: #FDECEC; color: #C4321C; font-size: 10px; font-weight: 700; letter-spacing: .04em; display: grid; place-items: center; flex: none; }
+.pdf-file > div { flex: 1; min-width: 0; display: grid; gap: 2px; } .pdf-file b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pdf-file span:not(.pdf-ic) { font-size: 12px; color: var(--muted); }
+.pdf-file .btn { padding: 7px 14px; font-size: 13px; }
+.pdf-view { background: #EEF0F3; border-radius: 12px; padding: 20px; }
+.pdf-page { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.pdf-page h3 { font-size: 17px; margin: 0; } .pdf-page ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.pdf-brand { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.copybox { padding: 6px 6px 6px 16px; } .copybox .btn { padding: 8px 16px; }
 /* emoji: plain, no circle, sized like the label text and sitting just before it */
 .eb { font-size: 15px; line-height: 1; flex: none; }
 .done-top, .done-hero .done-top, .done-hero:not(.lit) .done-top, .flight-top, .strip-label { font-size: 13px; font-weight: 500; color: var(--muted); gap: 8px; }
@@ -856,8 +872,8 @@ img { max-width: 100%; display: block; }
       opts: ["First purchase, first post, a weekly roundup, and done", "Only the weekly roundup and done"] },
     { id: "q10", title: "\"Work with them again\" on each post?", ctx: "Your email said Benable flags standouts so brands can keep working with them.",
       opts: ["Yes. Saved creators can go into their next Creator Campaign", "No button. Benable flags standouts and our team follows up"] },
-    { id: "q14", title: "Which email for brief changes?", ctx: "I used collabs@benable.com because Julia's older Brand Portal prototype uses it for the same thing. I haven't confirmed it's monitored.",
-      opts: ["collabs@benable.com", "A different address (write it below)"] }
+    { id: "q14", title: "Which email for brief changes?", ctx: "I used katie.scalzo@benable.com because Julia's older Brand Portal prototype uses it for the same thing. I haven't confirmed it's monitored.",
+      opts: ["katie.scalzo@benable.com", "A different address (write it below)"] }
   ];
   let answers = {};
   let db = null; let dbMode = "pending";
@@ -954,8 +970,8 @@ img { max-width: 100%; display: block; }
         '<p class="sub">Get people to buy your product from retailers and sites you designate. Have them try it and post about their experience on social. Benable handles everything end to end.</p></div>' +
         "</div>";
     } else {
-      head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button><div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button>" + '<button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +
-        '<div class="head-id">' + idTiles() + '<div style="min-width:0"><div class="title-row"><h1 class="title">' + esc(CAMPAIGN.name) + "</h1>" + statusPill(c) + "</div>" +
+      head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button></div>' +
+        '<div class="head-id">' + idTiles() + '<div style="min-width:0"><div class="title-row"><h1 class="title">' + esc(CAMPAIGN.name) + "</h1>" + statusPill(c) + '<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + 'See brief</button><button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +
         '<p class="sub">Creators buy ' + esc(whatPhrase()) + " from " + esc(fromWhereLong()) + ", post about it on Instagram or TikTok, and get paid back.</p>" + stripHtml(c) + "</div></div>";
     }
   }
@@ -1213,27 +1229,27 @@ img { max-width: 100%; display: block; }
       '<div class="line total"><div class="l">Total<small class="total-why">All-in cost for ' + n + " verified purchases and accompanying social posts, all coordinated end to end.</small></div><div class=\"r\">" + money(p.total) + "</div></div>";
   }
   function briefHtml() {
-    return '<div class="modal-head"><div><h2 class="h2">Brief</h2><p class="small muted" style="margin:4px 0 0">The same brief every creator gets</p></div><button class="x" data-action="close" aria-label="Close">' + ic("x") + "</button></div>" +
+    return '<div class="modal-head"><div><h2 class="h2">Brief</h2><p class="small muted" style="margin:4px 0 0">What creators follow to buy, film and post</p></div><button class="x" data-action="close" aria-label="Close">' + ic("x") + "</button></div>" +
       '<div class="modal-body"><div class="trust">' + ic("shield") + "<div>Before we pay anyone back, we verify every purchase and keep the receipt on file, and we check that their post is live on Instagram or TikTok and follows this brief.</div></div>" +
       briefRecipeHtml() +
-      '<div class="brief-doc"><div class="small muted" style="display:flex;gap:8px;align-items:center"><span class="brand-av">ph</span>Phyla × Benable · Buy, Try, Share</div><h3>Acne Phage Serum, found at Target</h3>' +
+      '<div class="pdf-file"><span class="pdf-ic">PDF</span><div><b>phyla-buy-try-share-brief.pdf</b><span>1 page · the same brief every creator gets</span></div><button class="btn" data-action="noop">Download</button></div><div class="pdf-view"><div class="pdf-page"><div class="pdf-brand"><span class="brand-av">ph</span>Phyla × Benable · Buy, Try, Share</div><h3>Acne Phage Serum, found at Target</h3>' +
       '<div><p class="eyebrow">What to do</p><ul><li>' + (nR() > 1 ? "Buy the serum at " + esc(CAMPAIGN.retailers.map((r) => r.name).join(", ").replace(/, ([^,]*)$/, " or $1")) + "." : "Buy the serum at any Target with a Beauty Studio, or on Target.com.") + '</li><li>Film yourself using it, with the bottle easy to see in good light.</li><li>Post an Instagram reel and story, or a TikTok. Tag @phylaskin.</li></ul></div>' +
       '<div><p class="eyebrow">What to say</p><ul><li>Say Phyla and phage right: phage rhymes with page.</li><li>Mention you found it at Target.</li><li>Share how your skin feels in your own words.</li></ul></div>' +
-      '<div><p class="eyebrow">Please don\'t</p><ul><li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div>' +
+      '<div><p class="eyebrow">Please don\'t</p><ul><li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="lock">' + ic("lock") + "Locked so every creator works from the same brief</span>" +
-      '<button class="btn" data-action="request">' + ic("chat") + "Request changes</button></div></div>";
+      '<button class="btn" data-action="request">' + "Request changes</button></div></div>";
   }
   function requestHtml() {
     return '<div class="modal-head"><div><h2 class="h2">Request a change</h2></div><button class="x" data-action="close" aria-label="Close">' + ic("x") + "</button></div>" +
       '<div class="modal-body"><p style="margin:0;font-size:14px;line-height:21px;color:var(--ink-2)">Email our team if you\'d like a change. We\'ll update the brief and let you know when it\'s live.</p>' +
-      '<div class="copybox"><code>collabs@benable.com</code><button class="btn" data-action="copy" data-text="collabs@benable.com">Copy</button>' + pin("q14") + "</div>" +
-      '<div style="display:flex;justify-content:flex-end"><button class="btn primary" data-action="close">Got it</button></div></div>';
+      '<div class="copybox"><code>katie.scalzo@benable.com</code><button class="btn primary" data-action="copy" data-text="katie.scalzo@benable.com">Copy email</button></div>' +
+      '</div>';
   }
   function newCampHtml() {
     return '<div class="modal-head"><div><h2 class="h2">Launch another Buy, Try, Share campaign</h2></div><button class="x" data-action="close" aria-label="Close">' + ic("x") + "</button></div>" +
       '<div class="modal-body"><p style="margin:0;font-size:14px;line-height:21px;color:var(--ink-2)">Send us a quick email or Slack message to launch another Buy, Try, Share campaign. Tell us the product and where you want people to buy it, and we’ll set it up here for you.</p>' +
-      '<div class="copybox"><code>collabs@benable.com</code><button class="btn" data-action="copy" data-text="collabs@benable.com">Copy</button>' + pin("q14") + "</div>" +
-      '<div style="display:flex;justify-content:flex-end"><button class="btn primary" data-action="close">Got it</button></div></div>';
+      '<div class="copybox"><code>katie.scalzo@benable.com</code><button class="btn primary" data-action="copy" data-text="katie.scalzo@benable.com">Copy email</button></div>' +
+      '</div>';
   }
   // Creator pop-up (completed creators only): everything we verified sits together at the top, their posts below.
   function postHtml() {

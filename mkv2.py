@@ -10,7 +10,7 @@ def rep(a, b, n=1):
 
 rep('<title>Buy, Try, Share · Creator flow</title>', '<title>Buy, Try, Share · Creator flow v2</title>')
 rep('<p class="sub">Creator flow · Phyla pilot<br>Screens 1 and 2 are Amine\'s Figma.</p>', '<p class="sub">Creator flow v2 · Amine\'s Nov 25 designs.<br>Screens marked <em class="new">new</em> are not in Figma yet.</p>')
-rep('<a href="brand.html">Brand Portal page →</a>', '<a href="creator-paypal.html">With PayPal version →</a><a href="design-review.html">Design review list →</a><a href="creator.html">Previous version (v1) →</a><a href="brand.html">Brand Portal page →</a>')
+rep('<a href="brand.html">Brand Portal page →</a>', '<a href="creator-v3.html">Latest: v3, after Tony →</a><a href="creator-paypal.html">With PayPal version →</a><a href="design-review.html">Design review list →</a><a href="creator.html">Previous version (v1) →</a><a href="brand.html">Brand Portal page →</a>')
 rep('"I\'ll be paid back after my posts are live", \'Once I upload my Reel and Story and post them.\'', '"I\'ll be paid back after my post is live", \'Once I upload my video and post.\'')
 
 css = r'''

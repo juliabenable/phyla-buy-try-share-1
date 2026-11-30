@@ -57,3 +57,8 @@ for name in ['brand-tony-original.html', 'brand-tony.html']:
         t = re.sub(r'assets/(t-[\w.-]+\.(?:png|jpg|svg))', tinline, (src / name).read_text())
         (here / name).write_text(t)
         print(name, round(len(t) / 1e6, 2), 'MB')
+
+# ---- creator-v3.html: after the Nov 30 review with Tony (built by mkv3.py) ----
+v3 = re.sub(r'm/([\w.-]+\.(?:png|jpg|svg))', inline, (src / 'creator-v3.html').read_text())
+(here / 'creator-v3.html').write_text(v3)
+print('creator-v3.html', round(len(v3) / 1e6, 2), 'MB')

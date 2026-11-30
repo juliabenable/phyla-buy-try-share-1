@@ -1,0 +1,133 @@
+"""Creator flow v3: changes from the Nov 30 review with Tony.
+Built from src/creator-paypal.html (run mkv2.py, mkpaypal.py first), then build.py.
+
+What Tony asked for (Nov 30 call):
+  - Agreement sheet: the headline is the agreement itself ("Your agreement. Tap each one to agree"); product card dropped.
+  - "You're in": just You're in + Time to shop + the order link, a big "10 days left", one button: Get reimbursed.
+  - Not one long linear flow. A hub with 2 steps: 1 upload your receipt, 2 submit your content and post it.
+    Progress is saved; drafts in but not posted shows "Waiting for you to post".
+  - "Claim my reimbursement" turns purple when both are done; tapped early it says to complete steps 1 and 2.
+  - PayPal / Venmo is asked at the end, on claim ("one last question"), not after the receipt.
+"""
+import pathlib
+p = pathlib.Path(__file__).parent / 'src'
+s = (p / 'creator-paypal.html').read_text(encoding='utf-8')
+
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+
+def line(prefix, new):
+    """Replace the single line that starts with prefix."""
+    global s
+    L = s.split('\n'); hits = [i for i, l in enumerate(L) if l.startswith(prefix)]
+    assert len(hits) == 1, (len(hits), prefix[:60])
+    L[hits[0]] = new; s = '\n'.join(L)
+
+def block(start, end, new):
+    """Replace from the line starting with `start` up to (not including) the line starting with `end`."""
+    global s
+    L = s.split('\n')
+    a = [i for i, l in enumerate(L) if l.startswith(start)]; assert len(a) == 1, (len(a), start[:50])
+    b = [i for i, l in enumerate(L) if i > a[0] and l.startswith(end)]; assert b, end[:50]
+    L[a[0]:b[0]] = new.split('\n'); s = '\n'.join(L)
+
+# ---------- page chrome ----------
+rep('<title>Buy, Try, Share · Creator flow v2 with PayPal</title>', '<title>Buy, Try, Share · Creator flow v3</title>')
+rep('<p class="sub">Creator flow v2 <b>with a payout method</b> (PayPal or Venmo).<br>', '<p class="sub">Creator flow v3 · after the Nov 30 review with Tony.<br>')
+rep('<a href="creator-v3.html">Latest: v3, after Tony →</a>', '')
+rep('<a href="creator-v2.html">Without PayPal version →</a>', '<a href="creator-v2.html">v2, reviewed with Tony →</a><a href="creator-paypal.html">v2 with PayPal after receipt →</a>')
+
+css = r'''
+/* ================= v3: Nov 30 review with Tony ================= */
+.stp { display: none; }                       /* no 4-step bar: the flow is a hub with 2 steps now */
+.fh { box-shadow: 0 .5px 0 var(--line); }
+.ffoot .due { display: none; }                /* "Upload post by" footer dropped; the deadline lives on You're in and the hub */
+.ffoot { padding-top: 14px; }
+/* agreement sheet */
+.sh-h--row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sh-h--row > div { display: grid; gap: 4px; }
+.sh-n { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+/* deadline block */
+.dl { display: flex; align-items: center; gap: 12px; background: #f7f5fd; border-radius: 16px; padding: 14px 16px; }
+.dl b { font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -.3px; color: var(--text); white-space: nowrap; }
+.dl span { font-size: 13px; line-height: 17px; color: var(--medium); }
+.buy .dl { margin-top: 24px; }
+.buy-back { margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--medium); }
+/* hub: 2 steps to get reimbursed */
+.hub h2.hub-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; }
+.hub .dl { margin: 16px 0 20px; }
+.stepc { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.04); transition: border-color .12s; }
+.stepc + .stepc { margin-top: 12px; }
+.stepc:hover { border-color: var(--text); }
+.stepc .n { width: 32px; height: 32px; border-radius: 50%; background: #f2f2f2; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--text); flex: none; }
+.stepc .n { font-style: normal; }
+.stepc.ok .n { background: #18906c; }
+.stepc > div { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.stepc small { font-size: 12px; line-height: 15px; font-weight: 600; color: var(--medium); }
+.stepc b { font-size: 16px; line-height: 20px; font-weight: 600; color: var(--text); }
+.stepc span { font-size: 13px; line-height: 18px; color: var(--medium); }
+.stepc.ok span { color: #18906c; font-weight: 500; }
+.stepc.wait span { color: #8a5a00; font-weight: 500; }
+.hub-hint { min-height: 18px; margin: 14px 0 0; font-size: 13px; line-height: 18px; color: #c4321c; text-align: center; }
+.cta.off { background: #e4e4e4; color: #fff; }
+.cta.off:hover { background: #e4e4e4; }
+'''
+assert s.count('</style>') == 1
+s = s.replace('</style>', css + '</style>')
+
+# ---------- names, order, state ----------
+line('const NAMES = ', "const NAMES = [['Campaigns'], ['Opportunity'], ['Your agreement'], ['Store or online'], [\"You're in\", 1], ['Receipt'], ['Upload content'], ['Good to post', 1], ['Time to post'], ['Done', 1], ['Share your link'], ['Where to pay you', 1], ['2 steps to get reimbursed', 1]];")
+line('const ORDER = ', 'const ORDER = [0, 1, 2, 3, 4, 12, 5, 6, 7, 8, 11, 9, 10]; /* hub (12) after You\'re in; payout (11) asked on claim, before Done */\nconst RANK = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 12: 5, 5: 6, 6: 7, 7: 8, 8: 9, 11: 10, 9: 11, 10: 12 };')
+rep("extra: 0, pay: D.who === 'saved' ? { ...DEMOPAY } : null, pf: null });", "extra: 0, pay: D.who === 'saved' ? { ...DEMOPAY } : null, pf: null, sub: 0, posted: 0, hint: 0 });")
+
+# ---------- agreement sheet: the headline is the agreement, no product card ----------
+rep("""`<div class="sh-h"><h2>Before you join</h2><p>A few things to confirm. Tap each one to agree.</p></div>${pcard}${agHead('Your agreement', S.join)}${cks(JOIN, S.join, 'join')}""",
+    """`<div class="sh-h sh-h--row"><div><h2>Your agreement</h2><p>Tap each one to agree.</p></div><span class="sh-n">${S.join.filter(Boolean).length}/${S.join.length}</span></div>${cks(JOIN, S.join, 'join')}""")
+
+# ---------- 4 You're in: simpler, big deadline, one button ----------
+block('  /* 4 go buy it', '  /* 5 receipt', r'''  /* 4 you're in (Tony, Nov 30): just You're in + Time to shop + the link, a big deadline, Get reimbursed */ () => `${SB}${fhdr(1)}<div class="scroll"><div class="fbody buy"><div class="in-h"><span class="rdy-ok"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>You're in!</h2><p>Your spot in the Phyla collab is saved.</p></div>
+      <h2>Time to shop</h2><p class="lead lg">${S.how === 'online' ? `<a class="ilink" href="${TARGET_URL}" target="_blank" rel="noopener">Order it on target.com<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h6v6M12 4l-7.5 7.5"/></svg></a>, for pickup or delivery.` : 'Buy it in the Beauty Studio aisle at any Target store.'}</p>
+      <div class="dl"><b>10 days left</b><span>Buy it and post by Monday, Dec 14.</span></div>
+      <p class="buy-back">Once you have it, come back here to get reimbursed.</p>
+    </div></div><div class="ffoot"><button class="cta full" data-go="12">Get reimbursed</button><div class="home"></div></div>`,
+''')
+
+# ---------- 5 receipt: comes back to the hub ----------
+rep("""ffoot('Next', S.rc > 0, 'data-go="11"')""", """ffoot('Save receipt', S.rc > 0, 'data-go="12"')""")
+# ---------- 8 time to post: publishing checks step 2 and returns to the hub ----------
+rep("""ffoot('I’ve Published My Content', postOk(), 'data-go="9" id="submit"')""", """ffoot('I’ve Published My Content', postOk(), 'data-go="12" id="submit"')""")
+
+# ---------- 11 claim (PayPal or Venmo, asked last) + 12 hub ----------
+L = s.split('\n'); a = [i for i, l in enumerate(L) if l.startswith('  /* 11 payout method')]; assert len(a) == 1
+b = [i for i in range(a[0], len(L)) if L[i] == '];']; assert b
+L[a[0]:b[0]] = r'''  /* 11 claim: "one last question" (Tony, Nov 30). Only shown when no payout method is on file */ () => `${SB}${fhdr(4)}<div class="scroll"><div class="fbody"><h2>One last question</h2><p class="lead lg">Where should we pay you back? We send what you paid for the serum, tax included.</p>
+      ${S.pay ? `${pmSel()}<button class="pm-chg" data-act="pay-change">Use a different account</button>` : `<div class="pm-list">${pmRow('PayPal')}${pmRow('Venmo')}</div>`}
+    </div></div>${ffoot('Get my reimbursement', !!S.pay, 'data-go="9"')}`,
+
+  /* 12 hub (Tony, Nov 30): 2 steps, saved as you go, then Claim my reimbursement */ () => { const r = S.rc > 0, ok = r && S.posted;
+    const tick = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const chev = '<img src="m/ic-chev-right.svg" width="20" height="20" alt="">';
+    return `${SB}<div class="fh"><button class="bk" data-back aria-label="Back"><img src="m/ic-chev-left.svg" width="16" height="16" alt=""></button><button class="vb" data-sheet="brief">View Brief</button></div><div class="scroll"><div class="fbody hub">
+      <h2 class="hub-t">2 steps to get reimbursed</h2>
+      <div class="dl"><b>10 days left</b><span>Post by Monday, Dec 14.</span></div>
+      <button class="stepc${r ? ' ok' : ''}" data-go="5"><i class="n">${r ? tick : 1}</i><div><small>Step 1</small><b>Upload your receipt</b><span>${r ? 'Receipt added' : 'A photo or screenshot of your Target order.'}</span></div>${chev}</button>
+      <button class="stepc${S.posted ? ' ok' : S.sub ? ' wait' : ''}" data-act="step2"><i class="n">${S.posted ? tick : 2}</i><div><small>Step 2</small><b>Post your content</b><span>${S.posted ? 'Posted' : S.sub ? 'Waiting for you to post. Add your links once it is live.' : 'Upload your video for a quick check, then post it.'}</span></div>${chev}</button>
+      <p class="hub-hint" role="alert">${S.hint ? 'Please complete steps 1 and 2 above.' : ''}</p>
+    </div></div><div class="ffoot"><button class="cta full${ok ? '' : ' off'}" data-act="claim" aria-disabled="${!ok}">Claim my reimbursement</button><div class="home"></div></div>`; },'''.split('\n')
+s = '\n'.join(L)
+
+# ---------- logic ----------
+line("  document.getElementById('demo').innerHTML", """  document.getElementById('demo').innerHTML = `<h2>Hub state</h2>${[['0', 'Nothing done'], ['1', 'Receipt in'], ['2', 'Waiting to post'], ['3', 'Both done']].map(([v, t]) => `<button class="dopt" data-hub="${v}">${t}</button>`).join('')}<h2>Payout method</h2>${dg('who', [['new', 'Asked on claim'], ['saved', 'Already has PayPal saved']])}<h2>After posting</h2>${dg('ps', [['way', 'On its way'], ['paid', 'Paid'], ['failed', "Didn't land"]])}`;""")
+line("  if ((el = q('[data-jump]')))", """  if ((el = q('[data-hub]'))) { const h = +el.dataset.hub; S = fresh(); S.s = 12; S.join = [1,1,1,1]; S.how = 'online'; if (h >= 1) S.rc = 1; if (h >= 2) { S.vid = [1,1,1,1,1]; S.items = [{ type: 'Instagram Post', cap: CAPS['Instagram Post'] }, { type: 'Instagram Story', cap: '' }]; S.sub = 1; } if (h >= 3) { S.links = ['instagram.com/reel/DfQ2x9', 'instagram.com/stories/maya.glows', '']; S.posted = 1; } render(); return; }
+  if ((el = q('[data-jump]'))) { const n0 = +el.dataset.jump, k = RANK[n0]; S = fresh(); S.s = n0; if (k >= 3) S.join = [1,1,1,1]; if (k >= 4) S.how = 'online'; if (k >= 7) S.rc = 1; if (k >= 8) { S.vid = [1,1,1,1,1]; S.items = [{ type: 'Instagram Post', cap: CAPS['Instagram Post'] }, { type: 'Instagram Story', cap: '' }]; } if (k >= 9) S.sub = 1; if (k >= 10) { S.links = ['instagram.com/reel/DfQ2x9', 'instagram.com/stories/maya.glows', '']; S.posted = 1; } if (k >= 11) S.pay = { ...DEMOPAY }; render(); return; }""")
+rep("if (el.disabled) return; S.s = +el.dataset.go; S.sheet = null; S.add = null;", "if (el.disabled) return; if (el.id === 'submit') S.posted = 1; if (+el.dataset.go === 7) S.sub = 1; S.hint = 0; S.s = +el.dataset.go; S.sheet = null; S.add = null;")
+rep("S.s = S.s === 3 ? 1 : S.s === 11 ? 5 : S.s === 6 ? 11 : S.s === 8 || S.s === 7 ? 6 : S.s - 1;", "S.hint = 0; S.s = S.s === 3 ? 1 : S.s === 4 ? 3 : S.s === 12 ? 4 : [5, 6, 7, 8, 11].includes(S.s) ? 12 : S.s - 1;")
+rep("else if (a === 'pay-change') {", """else if (a === 'step2') { S.hint = 0; S.s = S.sub ? 8 : 6; render(); }
+    else if (a === 'claim') { if (!(S.rc > 0 && S.posted)) { S.hint = 1; render(); } else { S.hint = 0; S.s = S.pay ? 9 : 11; render(); } }
+    else if (a === 'pay-change') {""")
+rep("""document.querySelector(`[data-jump="${k === 'ps' ? 10 : S.s}"]`).click(); return; }""", """if (k === 'ps') document.querySelector('[data-jump="10"]').click(); else { const cur = S.s; S.pay = v === 'saved' ? { ...DEMOPAY } : (cur === 9 || cur === 10 ? S.pay : null); render(); } return; }""")
+
+(p / 'creator-v3.html').write_text(s, encoding='utf-8')
+print('src/creator-v3.html', len(s))

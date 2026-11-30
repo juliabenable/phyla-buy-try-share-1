@@ -56,12 +56,45 @@ rep("""'<div class="strip-cta"><button class="btn primary lg" data-action="open-
 # creator pop-up: the story gets its own "View on Instagram" link, like the reel (Julia, Nov 30)
 rep('tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", false)', 'tile("story", "Instagram story", "A screenshot, since stories disappear after 24 hours", true)')
 
+# buttons move from the back-link row to the title row, right-aligned with the campaign name, like the portal header (Julia, Nov 30)
+rep(r'''<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button>" + '<button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +''', r'''</div>' +''')
+rep(r'''"</h1>" + statusPill(c) + "</div>" +''', r'''"</h1>" + statusPill(c) + '<div class="head-actions"><button class="btn brief-btn" data-action="brief">' + ic("file") + 'See brief</button><button class="btn primary" data-action="open-add">' + ic("plus") + "Add creators</button></div></div>" +''')
+# the brief is a PDF (Julia, Nov 30): a file row with Download, and the page shown as a PDF preview
+rep(r'''<div class="brief-doc"><div class="small muted" style="display:flex;gap:8px;align-items:center">''', r'''<div class="pdf-file"><span class="pdf-ic">PDF</span><div><b>phyla-buy-try-share-brief.pdf</b><span>1 page · the same brief every creator gets</span></div><button class="btn" data-action="noop">Download</button></div><div class="pdf-view"><div class="pdf-page"><div class="pdf-brand">''')
+rep(r'''<li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div>' +''', r'''<li>Make medical claims, like saying it cures or treats acne.</li></ul></div></div></div>' +''')
+rep(r'''<p class="small muted" style="margin:4px 0 0">The same brief every creator gets</p>''', r'''<p class="small muted" style="margin:4px 0 0">What creators follow to buy, film and post</p>''')
+# no icon on Request changes
+rep(r'''data-action="request">' + ic("chat") + "Request changes</button>''', r'''data-action="request">' + "Request changes</button>''')
+# request / new campaign pop-ups: one action. The email with a purple Copy email button; the X closes it, no "Got it"
+rep(r'''<button class="btn" data-action="copy" data-text="collabs@benable.com">Copy</button>' + pin("q14") + "</div>" +''', r'''<button class="btn primary" data-action="copy" data-text="collabs@benable.com">Copy email</button></div>' +''', 2)
+rep(r'''<div style="display:flex;justify-content:flex-end"><button class="btn primary" data-action="close">Got it</button></div></div>''', r'''</div>''', 2)
+
+# brief changes and new campaigns go to Katie (Julia, Nov 30)
+assert s.count('collabs@benable.com') >= 4
+s = s.replace('collabs@benable.com', 'katie.scalzo@benable.com')
+
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
 .done-hero, .done-hero.lit { background: #fff; border-color: var(--line); padding: 24px; }
 /* pop-up: both View on Instagram buttons sit on the same line, whatever the caption length */
 .pp-tile .pp-link { margin-top: auto; }
+/* campaign header numbers: no emoji and no Done / In flight headers, just the number and its words (Julia, Nov 30) */
+.strip-label { display: none; }
+.strip { gap: 32px; }
+.title-row { row-gap: 12px; } .title-row .head-actions { margin-left: auto; flex-wrap: nowrap; }
+.head-actions .btn { padding: 8px 16px; }
+.head-top { margin-bottom: 12px; }
+/* brief as a PDF */
+.pdf-file { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.pdf-ic { width: 36px; height: 44px; border-radius: 6px; background: #FDECEC; color: #C4321C; font-size: 10px; font-weight: 700; letter-spacing: .04em; display: grid; place-items: center; flex: none; }
+.pdf-file > div { flex: 1; min-width: 0; display: grid; gap: 2px; } .pdf-file b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pdf-file span:not(.pdf-ic) { font-size: 12px; color: var(--muted); }
+.pdf-file .btn { padding: 7px 14px; font-size: 13px; }
+.pdf-view { background: #EEF0F3; border-radius: 12px; padding: 20px; }
+.pdf-page { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.pdf-page h3 { font-size: 17px; margin: 0; } .pdf-page ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.pdf-brand { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.copybox { padding: 6px 6px 6px 16px; } .copybox .btn { padding: 8px 16px; }
 /* emoji: plain, no circle, sized like the label text and sitting just before it */
 .eb { font-size: 15px; line-height: 1; flex: none; }
 .done-top, .done-hero .done-top, .done-hero:not(.lit) .done-top, .flight-top, .strip-label { font-size: 13px; font-weight: 500; color: var(--muted); gap: 8px; }
