@@ -478,10 +478,11 @@ p { margin: 0; }
 /* You're in, on Amine's layout (Nov 30): product card, bag + where to buy, divider, deadline with a days-left pill */
 .shop-row { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; font-size: 16px; line-height: 24px; color: var(--medium); }
 .shop-row svg { flex: none; margin-top: 2px; color: var(--soft); }
-.buy hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.buy hr { display: none; }   /* no divider lines on this screen (Julia, Nov 30): spacing separates the blocks */
+.buy .in-h { border-bottom: 0; padding-bottom: 8px; margin-bottom: 28px; }
 .buy h2.shop-t { margin-bottom: 12px; }
 .dl b { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); white-space: nowrap; }
-.buy .dl { margin-top: 0; }
+.buy .dl { margin-top: 24px; }
 .buy-back { margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--medium); text-align: center; }
 /* hub: 2 steps to get reimbursed */
 .hub h2.hub-t { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; }
