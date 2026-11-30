@@ -69,6 +69,14 @@ css = r'''
 .vp { border-radius: 12px; align-items: center; }
 .vp-posts { display: flex; gap: 6px; flex: none; }
 .modal { border-radius: 16px; } .choice, .paybox, .camp { border-radius: 12px; }
+/* creator faces: the check was drawn at 13px inside an 11px badge, so it sat low and right. Size it to the badge and center it. */
+.spot { width: 36px; height: 36px; }
+.spot .ok { right: -3px; bottom: -3px; width: 16px; height: 16px; border: 2px solid #fff; box-sizing: border-box; display: grid; place-items: center; line-height: 0; }
+.spot.done .ok .ico, .spot .ok .ico { width: 8px; height: 8px; stroke-width: 3.4; display: block; }
+.spot .dotb { right: -2px; bottom: -2px; width: 12px; height: 12px; box-sizing: border-box; }
+/* story thumbnails: drop the imitation Instagram progress bar, which reads as a stray grey line at this size */
+.thumb .story-bar { display: none; }
+.thumb.story .tag { top: 8px; } .vp-post .thumb.story .tag { top: 6px; }
 .sim a { color: var(--sim-muted); font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 6px 11px; white-space: nowrap; text-decoration: none; }
 .sim a:hover { color: #fff; background: rgba(255,255,255,.16); }
 '''
