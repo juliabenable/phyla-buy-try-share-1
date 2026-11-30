@@ -637,7 +637,12 @@ img { max-width: 100%; display: block; }
 .done-label { font-size: 16px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
 .done-sub { color: var(--muted); }
 .flight-num { font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-.strip { background: #fff; border-color: var(--line); border-radius: 12px; }
+.strip { background: none; border: 0; border-radius: 0; padding: 0; margin-top: 20px; gap: 28px; }
+.strip-div { background: var(--line-soft); }
+.head-id > div:last-child { flex: 1; }
+/* creator pop-up: small ticks sit centered under the big tick, text lines up with the heading */
+.vp-list { padding-left: 7px; } .vp-list li { gap: 19px; }
+@media (max-width: 520px) { .vp-list { padding-left: 7px; } }
 .strip-num, .strip-stat.done .strip-num { font-size: 28px; font-weight: 600; color: var(--ink); }
 .strip-stat.done.zero .strip-num { color: #C4C7CE; }
 .stage-num, .mini-stat b, .choice b { font-weight: 600; }
@@ -942,7 +947,7 @@ img { max-width: 100%; display: block; }
     } else {
       head.innerHTML = '<div class="head-top"><button class="back" data-action="home">' + ic("back") + 'Buy, Try, Share</button><button class="btn brief-btn" data-action="brief">' + ic("file") + "See brief</button></div>" +
         '<div class="head-id">' + idTiles() + '<div style="min-width:0"><div class="title-row"><h1 class="title">' + esc(CAMPAIGN.name) + "</h1>" + statusPill(c) + "</div>" +
-        '<p class="sub">Creators buy ' + esc(whatPhrase()) + " from " + esc(fromWhereLong()) + ", post about it on Instagram or TikTok, and get paid back.</p></div></div>" + stripHtml(c);
+        '<p class="sub">Creators buy ' + esc(whatPhrase()) + " from " + esc(fromWhereLong()) + ", post about it on Instagram or TikTok, and get paid back.</p>" + stripHtml(c) + "</div></div>";
     }
   }
 

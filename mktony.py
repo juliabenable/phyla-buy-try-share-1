@@ -47,6 +47,9 @@ rep("""'<span class="vp-post">' + thumb(x, "reel") + "</span>" +""",
 rep("""h += '<div class="card"><div class="queue-head">""", """h += '<div class="card" hidden><div class="queue-head">""")
 rep('data-action="see-queue">See who’s queued up</button>', 'data-action="see-queue">See the campaign</button>')
 
+# Done / In flight: no box. The numbers sit in the header next to the product picture, under the description (Julia, Nov 30)
+rep("""and get paid back.</p></div></div>" + stripHtml(c);""", """and get paid back.</p>" + stripHtml(c) + "</div></div>";""")
+
 css = r'''
 /* ================= cleaned to the Brand Portal look ================= */
 .card, .done-hero { border-radius: 12px; box-shadow: none; }
@@ -58,7 +61,12 @@ css = r'''
 .done-label { font-size: 16px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
 .done-sub { color: var(--muted); }
 .flight-num { font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-.strip { background: #fff; border-color: var(--line); border-radius: 12px; }
+.strip { background: none; border: 0; border-radius: 0; padding: 0; margin-top: 20px; gap: 28px; }
+.strip-div { background: var(--line-soft); }
+.head-id > div:last-child { flex: 1; }
+/* creator pop-up: small ticks sit centered under the big tick, text lines up with the heading */
+.vp-list { padding-left: 7px; } .vp-list li { gap: 19px; }
+@media (max-width: 520px) { .vp-list { padding-left: 7px; } }
 .strip-num, .strip-stat.done .strip-num { font-size: 28px; font-weight: 600; color: var(--ink); }
 .strip-stat.done.zero .strip-num { color: #C4C7CE; }
 .stage-num, .mini-stat b, .choice b { font-weight: 600; }
