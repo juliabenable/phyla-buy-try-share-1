@@ -724,7 +724,7 @@ const SCREENS = [
         <button class="aff" data-toast="Link copied"><span><img class="t" src="m/aff-thumb.png" alt="">benable.com/a/phyla-maya</span><img src="m/ic-copy.svg" width="16" height="16" alt="Copy"></button></div>
       ${S.items.map((it, i) => linkCard(SHORT[it.type], i, true)).join('')}
       ${S.extra ? linkCard('Another link', 2, false) : `<button class="addl" data-act="more"><img src="m/ic-plus-16.svg" width="16" height="16" alt="">Add Another Link</button>`}
-    </div></div>${ffoot('I’ve Published My Content', postOk(), `data-go="${S.rc > 0 ? (S.pay ? 9 : 11) : 12}" id="submit"`)}`,
+    </div></div>${ffoot('I’ve Published My Content', postOk(), 'data-go="12" id="submit"')}`,
 
   /* 9 done: NOT in Figma. Celebration, then on to Share your link */ () => `${SB}<div class="scroll"><div class="yay">
       <div class="confetti" aria-hidden="true">${[[18,8,'#7a5cfa',20],[62,2,'#e4ffa9',-30],[108,14,'#c05ff0',45],[150,0,'#18906c',10],[196,10,'#f3d55b',-20],[240,4,'#7a5cfa',60],[286,12,'#ffb199',-45],[322,2,'#18906c',25],[40,46,'#f3d55b',70],[88,58,'#18906c',-15],[262,52,'#c05ff0',35],[306,60,'#e4ffa9',-60],[10,96,'#ffb199',15],[334,104,'#7a5cfa',-35]].map(([x, y, c, r], k) => `<i style="left:${x}px;top:${y}px;background:${c};transform:rotate(${r}deg);${k % 3 === 0 ? 'border-radius:50%;width:8px;height:8px' : ''}"></i>`).join('')}</div>

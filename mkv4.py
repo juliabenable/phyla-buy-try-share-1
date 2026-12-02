@@ -36,7 +36,7 @@ rep("""ffoot('Save receipt', S.rc > 0, 'data-go="12"')""", """ffoot('Save receip
 # both required before posting: a draft uploaded with no receipt yet goes to the receipt first, then on to good to post
 rep("""ffoot('Submit', done(), 'data-go="7"')""", """ffoot('Submit', done(), `data-go="${S.rc > 0 ? 7 : 5}" id="subdraft"`)""")
 rep("if (+el.dataset.go === 7) S.sub = 1;", "if (el.id === 'subdraft') S.sub = 1;")
-rep("""ffoot('I’ve Published My Content', postOk(), 'data-go="12" id="submit"')""", """ffoot('I’ve Published My Content', postOk(), `data-go="${S.rc > 0 ? (S.pay ? 9 : 11) : 12}" id="submit"`)""")
+# publishing comes back to the hub, all three ticked; PayPal is only asked after tapping Claim my reimbursement (Julia, Dec 2)
 
 rep('</style>', """/* v4: step 3 is there but looks disabled until steps 1 and 2 are done */
 .stepc.lock { background: #fafafa; box-shadow: none; cursor: default; }
