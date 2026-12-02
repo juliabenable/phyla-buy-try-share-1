@@ -62,3 +62,8 @@ for name in ['brand-tony-original.html', 'brand-tony.html']:
 v3 = re.sub(r'm/([\w.-]+\.(?:png|jpg|svg))', inline, (src / 'creator-v3.html').read_text())
 (here / 'creator-v3.html').write_text(v3)
 print('creator-v3.html', round(len(v3) / 1e6, 2), 'MB')
+
+# ---- creator-v4.html: three steps on the hub (built by mkv4.py) ----
+v4 = re.sub(r'm/([\w.-]+\.(?:png|jpg|svg))', inline, (src / 'creator-v4.html').read_text())
+(here / 'creator-v4.html').write_text(v4)
+print('creator-v4.html', round(len(v4) / 1e6, 2), 'MB')
