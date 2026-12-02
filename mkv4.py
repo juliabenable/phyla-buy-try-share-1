@@ -32,7 +32,10 @@ rep("else if (a === 'step2') { S.hint = 0; S.s = S.sub ? 8 : 6; render(); }", "e
 rep("[['0', 'Nothing done'], ['1', 'Receipt in'], ['2', 'Waiting to post'], ['3', 'Both done']]", "[['0', 'Nothing done'], ['1', 'Receipt in'], ['2', 'Receipt and draft in'], ['3', 'All done']]")
 
 # each finished step leads straight into the next one (Julia, Dec 2); the hub is what you see if you tap back
-rep("""ffoot('Save receipt', S.rc > 0, 'data-go="12"')""", """ffoot('Save receipt', S.rc > 0, `data-go="${S.sub ? (S.posted ? 12 : 8) : 6}"`)""")
+rep("""ffoot('Save receipt', S.rc > 0, 'data-go="12"')""", """ffoot('Save receipt', S.rc > 0, `data-go="${S.sub ? (S.posted ? 12 : 7) : 6}"`)""")
+# both required before posting: a draft uploaded with no receipt yet goes to the receipt first, then on to good to post
+rep("""ffoot('Submit', done(), 'data-go="7"')""", """ffoot('Submit', done(), `data-go="${S.rc > 0 ? 7 : 5}" id="subdraft"`)""")
+rep("if (+el.dataset.go === 7) S.sub = 1;", "if (el.id === 'subdraft') S.sub = 1;")
 rep("""ffoot('I’ve Published My Content', postOk(), 'data-go="12" id="submit"')""", """ffoot('I’ve Published My Content', postOk(), `data-go="${S.rc > 0 ? (S.pay ? 9 : 11) : 12}" id="submit"`)""")
 
 rep('</style>', """/* v4: step 3 is there but looks disabled until steps 1 and 2 are done */
